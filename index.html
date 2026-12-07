@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Louvor Salvation — Comunidade da Igreja de Deus (Santarém - PA)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231034a6'/%3E%3Cstop offset='50%25' stop-color='%23e11d48'/%3E%3Cstop offset='100%25' stop-color='%23facc15'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='92' fill='%23ffffff' stroke='url(%23g)' stroke-width='8'/%3E%3Cpath d='M82 65 L82 125 A12 9 0 1 1 70 116 L70 72 L95 62 L95 70 Z' fill='%231034a6'/%3E%3Cpath d='M98 72 L98 132 A12 9 0 1 1 86 123 L86 79 L111 69 L111 77 Z' fill='%23dc2626'/%3E%3Cpath d='M114 79 L114 139 A12 9 0 1 1 102 130 L102 86 L127 76 L127 84 Z' fill='%23facc15'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --azul: #154c9e;
+      --vermelho: #d92b2b;
+      --amarelo: #f5b700;
+      --fundo: #f4f6fa;
+      --card: #ffffff;
+      --texto: #1e293b;
+      --mutado: #64748b;
+      --borda: #e2e8f0;
+      --sucesso: #15803d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--fundo); color: var(--texto); padding-bottom: 84px; }
+
+    header {
+      background: linear-gradient(135deg, #0f2f76 0%, #154c9e 55%, #b91c1c 100%);
+      color: #fff;
+      padding: 14px 16px;
+      border-bottom: 4px solid var(--amarelo);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.14);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      padding: 5px 8px;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+      flex-shrink: 0;
+    }
+
+    .brand-logos svg {
+      width: 54px;
+      height: 54px;
+      display: block;
+    }
+
+    .brand-info h1 { font-size: 1.2rem; font-weight: 800; letter-spacing: 0.3px; }
+    .brand-info p { font-size: 0.8rem; color: #fde68a; font-weight: 500; }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--borda);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 30;
+      box-shadow: 0 -4px 14px rgba(0,0,0,0.06);
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--mutado);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .nav-btn.active { color: var(--azul); background: #eff6ff; }
+    .nav-btn span.icon { font-size: 1.2rem; }
+
+    main {
+      max-width: 960px;
+      margin: 18px auto;
+      padding: 0 14px;
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--borda);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+    .badge-azul { background: #dbeafe; color: var(--azul); }
+    .badge-verde { background: #dcfce7; color: var(--sucesso); }
+    .badge-amarelo { background: #fef3c7; color: #92400e; }
+    .badge-vermelho { background: #fee2e2; color: #b91c1c; }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-primary { background: var(--azul); color: #fff; }
+    .btn-primary:hover { background: #103a78; }
+    .btn-success { background: var(--sucesso); color: #fff; }
+    .btn-danger { background: var(--vermelho); color: #fff; }
+    .btn-outline { background: #fff; border: 1px solid var(--borda); color: var(--texto); }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+
+    .membro-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    textarea { min-height: 120px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .cifra-box {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+
+    .tom-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .editor-equipe {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .membros-dropdown {
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: 10px;
+      margin: 8px 0;
+      overflow: hidden;
+    }
+    .membros-dropdown summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 11px 13px;
+      font-weight: 700;
+      color: var(--azul);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .membros-dropdown summary::-webkit-details-marker { display: none; }
+    .membros-dropdown summary::after { content: "▾"; font-size: 1rem; }
+    .membros-dropdown[open] summary { border-bottom: 1px solid var(--borda); background: #f8fafc; }
+    .membros-dropdown[open] summary::after { content: "▴"; }
+    .membros-dropdown-list { padding: 8px; max-height: 290px; overflow-y: auto; }
+    .selecao-membro {
+      display: grid;
+      grid-template-columns: auto minmax(120px, 1fr) minmax(130px, 210px);
+      align-items: center;
+      gap: 10px;
+      padding: 8px 9px;
+      background: #fff;
+      border: 1px solid var(--borda);
+      border-radius: 8px;
+      margin-bottom: 7px;
+    }
+    .selecao-membro:last-child { margin-bottom: 0; }
+    .selecao-membro input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
+    .selecao-membro input[type="text"] { padding: 6px 8px; font-size: 0.82rem; }
+
+    .setlist { margin-top:12px; padding:12px; background:#f8fafc; border:1px solid var(--borda); border-radius:12px; }
+    .setlist-song { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:10px; background:#fff; border:1px solid var(--borda); border-radius:9px; margin:7px 0; flex-wrap:wrap; }
+    .setlist-song small { color:var(--mutado); }
+    .song-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+    .song-links a { color:#1d4ed8; font-size:.82rem; font-weight:600; }
+    .toolbar { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+    .muted { color:var(--mutado); font-size:.85rem; }
+    body:not(.authenticated) header, body:not(.authenticated) main, body:not(.authenticated) nav.bottom-nav { display:none !important; }
+    #auth-screen { display:none; min-height:100vh; padding:24px 14px; align-items:center; justify-content:center; background:linear-gradient(135deg,#0f2f76,#154c9e 60%,#b91c1c); }
+    body:not(.authenticated) #auth-screen { display:flex; }
+    .auth-card { width:min(100%,440px); background:#fff; border-radius:18px; padding:24px; box-shadow:0 20px 60px #0003; }
+    .auth-card h2 { color:var(--azul); margin-bottom:8px; }
+    .auth-card p { color:var(--mutado); line-height:1.45; margin-bottom:14px; }
+    .auth-card .form-grid { grid-template-columns:1fr; }
+    .auth-message { margin-top:12px; padding:10px; border-radius:8px; background:#eff6ff; color:#1e40af; font-size:.88rem; }
+    .user-admin-row { display:grid; grid-template-columns:minmax(120px,1fr) 130px 130px 90px; gap:8px; align-items:center; padding:10px 0; border-bottom:1px solid var(--borda); }
+    .user-admin-row select { min-width:0; }
+    .cloud-status { font-size:.75rem; color:#dcfce7; margin-top:3px; }
+    @media (max-width: 560px) {
+      .user-admin-row { grid-template-columns:1fr 1fr; }
+      .user-admin-row strong { grid-column:1/-1; }
+
+      .selecao-membro { grid-template-columns: auto 1fr; }
+      .selecao-membro input[type="text"] { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+
+<section id="auth-screen">
+  <div class="auth-card">
+    <h2>Louvor Salvation</h2>
+    <p>Entre com sua conta para acessar as escalas, o repertório e os avisos compartilhados da equipe.</p>
+    <div class="form-grid">
+      <input id="auth-email" type="email" autocomplete="username" placeholder="Seu e-mail">
+      <input id="auth-password" type="password" autocomplete="current-password" placeholder="Senha (mínimo de 6 caracteres)">
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-primary" onclick="entrar()">Entrar</button>
+      <button class="btn btn-outline" onclick="cadastrarConta()">Criar minha conta</button>
+    </div>
+    <div id="auth-message" class="auth-message">Configure o Firebase no arquivo HTML para ativar o acesso compartilhado.</div>
+    <details style="margin-top:14px;">
+      <summary style="cursor:pointer;color:var(--azul);font-weight:700;">Importar dados da versão anterior</summary>
+      <p class="muted" style="margin:8px 0;">Cole aqui o backup JSON exportado do aplicativo antigo antes da primeira inicialização da nuvem.</p>
+      <textarea id="backup-antigo" placeholder="Cole aqui o conteúdo JSON do backup antigo" style="min-height:100px"></textarea>
+      <button class="btn btn-outline btn-sm" style="margin-top:8px" onclick="importarBackupAntigo()">Importar backup neste navegador</button>
+    </details>
+  </div>
+</section>
+
+<header>
+  <div class="brand-row">
+    <div class="brand-logos">
+      <!-- LOGO 1: LOUVOR SALVATION -->
+      <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Louvor Salvation">
+        <defs>
+          <linearGradient id="ringGrad" x1="0%" y1="30%" x2="100%" y2="70%">
+            <stop offset="0%" stop-color="#0b24fb"/>
+            <stop offset="35%" stop-color="#7c1fa2"/>
+            <stop offset="70%" stop-color="#e11d1d"/>
+            <stop offset="100%" stop-color="#facc15"/>
+          </linearGradient>
+          <path id="salvationArc" d="M 38,142 A 78,78 0 0,0 182,142" fill="none"/>
+        </defs>
+        <circle cx="110" cy="110" r="102" fill="#ffffff" stroke="url(#ringGrad)" stroke-width="6"/>
+        <path d="M104 34 C99 26,104 19,104 15 C109 21,111 27,108 34 Z" fill="#1d4ed8"/>
+        <path d="M110 35 C107 29,110 23,110 20 C114 25,115 30,113 35 Z" fill="#dc2626"/>
+        <path d="M115 36 C113 32,115 28,115 26 C118 29,119 33,117 36 Z" fill="#facc15"/>
+        <text x="110" y="62" text-anchor="middle" font-family="Arial Black, Impact, sans-serif" font-weight="900" font-size="25" fill="#111111" letter-spacing="1.5">LOUVOR</text>
+        <g transform="translate(82, 68)">
+          <ellipse cx="14" cy="54" rx="10" ry="7" transform="rotate(-25 14 54)" fill="#0b24fb"/>
+          <path d="M21 51 L21 8 C28 13, 35 16, 38 22 C33 19, 27 17, 24 16 L24 51 Z" fill="#0b24fb"/>
+          <ellipse cx="26" cy="61" rx="10" ry="7" transform="rotate(-25 26 61)" fill="#dc2626"/>
+          <path d="M33 58 L33 15 C40 20, 47 23, 50 29 C45 26, 39 24, 36 23 L36 58 Z" fill="#dc2626"/>
+          <ellipse cx="38" cy="68" rx="10" ry="7" transform="rotate(-25 38 68)" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+          <path d="M45 65 L45 22 C52 27, 59 30, 62 36 C57 33, 51 31, 48 30 L48 65 Z" fill="#facc15" stroke="#ca8a04" stroke-width="1"/>
+        </g>
+        <text font-family="Georgia, serif" font-weight="900" font-size="28" fill="#facc15" stroke="#b45309" stroke-width="0.9">
+          <textPath href="#salvationArc" startOffset="50%" text-anchor="middle">Salvation</textPath>
+        </text>
+      </svg>
+
+      <!-- LOGO 2: COMUNIDADE DA IGREJA DE DEUS - SANTARÉM - PARÁ -->
+      <svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Comunidade da Igreja de Deus Santarém Pará">
+        <defs>
+          <radialGradient id="fogoAzul" cx="45%" cy="45%" r="60%">
+            <stop offset="0%" stop-color="#2563eb"/>
+            <stop offset="100%" stop-color="#1e3a8a"/>
+          </radialGradient>
+          <radialGradient id="fogoVermelho" cx="45%" cy="45%" r="60%">
+            <stop offset="0%" stop-color="#f97316"/>
+            <stop offset="100%" stop-color="#b91c1c"/>
+          </radialGradient>
+          <radialGradient id="fogoAmarelo" cx="45%" cy="45%" r="60%">
+            <stop offset="0%" stop-color="#fde047"/>
+            <stop offset="100%" stop-color="#f59e0b"/>
+          </radialGradient>
+          <path id="topArc" d="M 26,110 A 84,84 0 1,1 194,110" fill="none"/>
+          <path id="botArc" d="M 28,118 A 84,84 0 0,0 192,118" fill="none"/>
+        </defs>
+        <circle cx="110" cy="110" r="104" fill="#ffffff"/>
+        <text font-family="Arial, sans-serif" font-weight="800" font-size="14.5" fill="#1e293b" letter-spacing="1.6">
+          <textPath href="#topArc" startOffset="50%" text-anchor="middle">COMUNIDADE DA IGREJA DE DEUS</textPath>
+        </text>
+        <text font-family="Arial, sans-serif" font-weight="800" font-size="14.5" fill="#1e293b" letter-spacing="2.2">
+          <textPath href="#botArc" startOffset="50%" text-anchor="middle">SANTARÉM - PARÁ</textPath>
+        </text>
+        <path d="M98 168 C55 152, 42 110, 66 78 C80 60, 82 48, 80 38 C102 52, 114 78, 102 108 C92 132, 92 152, 98 168 Z" fill="url(#fogoAzul)"/>
+        <path d="M122 170 C96 158, 94 130, 108 106 C118 90, 122 78, 118 68 C136 80, 144 102, 134 128 C126 146, 122 158, 122 170 Z" fill="url(#fogoVermelho)"/>
+        <path d="M148 172 C130 166, 128 148, 140 132 C148 122, 150 112, 148 104 C162 114, 168 130, 160 148 C154 160, 150 166, 148 172 Z" fill="url(#fogoAmarelo)"/>
+      </svg>
+    </div>
+
+    <div class="brand-info">
+      <h1>Louvor Salvation</h1>
+      <p>Comunidade da Igreja de Deus • Santarém - PA</p><div id="cloud-status" class="cloud-status">Conectando...</div><button id="logout-button" class="btn btn-outline btn-sm" style="display:none;margin-top:5px" onclick="sair()">Sair</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ABA 1: ESCALAS -->
+  <section id="tab-escalas" class="tab-content active">
+    <div class="card">
+      <div class="card-header">
+        <h2>Nova Escala de Culto</h2>
+      </div>
+      <div class="form-grid">
+        <input type="text" id="escala-titulo" placeholder="Ex: Culto de Domingo à Noite">
+        <input type="datetime-local" id="escala-data">
+        <input type="text" id="escala-som" placeholder="Passagem de som (Ex: 17h30)">
+      </div>
+
+      <div class="editor-equipe">
+        <strong style="display:block;margin-bottom:8px;font-size:0.9rem;">Selecione a equipe para esta escala:</strong>
+        <div id="nova-escala-membros"></div>
+      </div>
+
+      <div class="setlist">
+        <strong>🎵 Repertório deste culto</strong>
+        <p class="muted" style="margin:5px 0 8px">Selecione as músicas e organize a ordem de execução após criar a escala.</p>
+        <div id="nova-escala-musicas"></div>
+      </div>
+      <br>
+      <button class="btn btn-primary" onclick="adicionarEscala()">+ Criar Escala</button>
+    </div>
+
+    <div id="lista-escalas"></div>
+  </section>
+
+  <!-- ABA 2: REPERTÓRIO & CIFRAS -->
+  <section id="tab-repertorio" class="tab-content">
+    <div class="card">
+      <div class="card-header">
+        <h2>Adicionar Música ao Repertório</h2>
+      </div>
+      <div class="form-grid">
+        <input type="text" id="musica-titulo" placeholder="Nome da música">
+        <input type="text" id="musica-artista" placeholder="Ministro / Banda">
+        <select id="musica-tom">
+          <option value="C">Tom: C</option>
+          <option value="C#">Tom: C#</option>
+          <option value="D">Tom: D</option>
+          <option value="Eb">Tom: Eb</option>
+          <option value="E">Tom: E</option>
+          <option value="F">Tom: F</option>
+          <option value="F#">Tom: F#</option>
+          <option value="G">Tom: G</option>
+          <option value="Ab">Tom: Ab</option>
+          <option value="A">Tom: A</option>
+          <option value="Bb">Tom: Bb</option>
+          <option value="B">Tom: B</option>
+        </select>
+        <input type="number" id="musica-bpm" placeholder="BPM (ex: 72)">
+        <input type="text" id="musica-categoria" placeholder="Pasta / Categoria (ex: Adoração)">
+        <input type="url" id="musica-audio" placeholder="Link do áudio (YouTube/Spotify)">
+        <input type="url" id="musica-video" placeholder="Link do vídeo">
+        <input type="url" id="musica-letra" placeholder="Link da letra / cifra">
+      </div>
+      <textarea id="musica-cifra" placeholder="Cole a letra e cifra aqui (ex: G         D/F#        Em        C)"></textarea>
+      <br><br>
+      <button class="btn btn-primary" onclick="adicionarMusica()">+ Salvar Música</button>
+    </div>
+
+    <div class="toolbar">
+      <input id="busca-musica" type="search" placeholder="Buscar música por título, artista ou pasta" oninput="renderizarMusicas()">
+      <button class="btn btn-outline" onclick="exportarRepertorio()">Exportar repertório</button>
+      <button class="btn btn-outline" onclick="document.getElementById('importar-repertorio').click()">Importar repertório</button>
+      <input id="importar-repertorio" type="file" accept="application/json" style="display:none" onchange="importarRepertorio(event)">
+    </div>
+    <div id="lista-musicas"></div>
+  </section>
+
+  <!-- ABA 3: EQUIPE & INDISPONIBILIDADE -->
+  <section id="tab-equipe" class="tab-content">
+    <div class="card">
+      <div class="card-header">
+        <h2>Equipe do Ministério</h2>
+      </div>
+      <div class="form-grid">
+        <input type="text" id="membro-nome" placeholder="Nome do integrante">
+        <input type="text" id="membro-funcao" placeholder="Função padrão (Ex: Vocal, Violão, Teclado, Bateria)">
+      </div>
+      <button class="btn btn-primary" onclick="adicionarMembro()">+ Adicionar Integrante</button>
+    </div>
+
+    <div class="card" id="lista-membros"></div>
+    <div class="card" id="admin-usuarios" style="display:none;">
+      <div class="card-header"><h3>Contas e permissões</h3><span class="badge badge-azul">Administrador</span></div>
+      <p class="muted">Ative novos cadastros, defina o nível de acesso e vincule cada conta ao integrante correspondente.</p>
+      <div id="lista-usuarios"></div>
+    </div>
+  </section>
+
+  <!-- ABA 4: AVISOS -->
+  <section id="tab-avisos" class="tab-content">
+    <div class="card">
+      <div class="card-header">
+        <h2>Mural de Avisos do Grupo</h2>
+      </div>
+      <div class="form-grid">
+        <input type="text" id="aviso-titulo" placeholder="Assunto (Ex: Ensaio Geral)">
+        <input type="text" id="aviso-texto" placeholder="Mensagem para a equipe...">
+      </div>
+      <button class="btn btn-primary" onclick="adicionarAviso()">Publicar Aviso</button>
+    </div>
+
+    <div id="lista-avisos"></div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="trocarAba('escalas', this)">
+    <span class="icon">📅</span><span>Escalas</span>
+  </button>
+  <button class="nav-btn" onclick="trocarAba('repertorio', this)">
+    <span class="icon">🎵</span><span>Repertório</span>
+  </button>
+  <button class="nav-btn" onclick="trocarAba('equipe', this)">
+    <span class="icon">👥</span><span>Equipe</span>
+  </button>
+  <button class="nav-btn" onclick="trocarAba('avisos', this)">
+    <span class="icon">📢</span><span>Avisos</span>
+  </button>
+</nav>
+
+<script>
+  const NOTAS = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+  const MAP_ENHARMONICO = { "Db":"C#", "D#":"Eb", "Gb":"F#", "G#":"Ab", "A#":"Bb" };
+
+  let escalaEmEdicaoId = null;
+
+  let estado = JSON.parse(localStorage.getItem("louvorSalvationData")) || {
+    membros: [],
+    escalas: [
+      {
+        id: 1,
+        titulo: "Culto de Celebração",
+        data: "2026-12-13T19:00",
+        som: "18h00",
+        integrantes: []
+      }
+    ],
+    musicas: [
+      {
+        id: 1,
+        titulo: "Lugar Secreto",
+        artista: "Gabriela Rocha",
+        tomOriginal: "G",
+        transposicao: 0,
+        bpm: 68,
+        cifra: "G              D/F#           Em7\nTu és tudo o que eu mais quero ouvir\n            C9\nA tua voz me chama para perto"
+      }
+    ],
+    avisos: [
+      { id: 1, titulo: "Passagem de Som", texto: "Chegar 1 hora antes do início do culto para alinhar retornos." }
+    ]
+  };
+
+  // Compatibilidade com versões anteriores: acrescenta os novos campos sem apagar dados.
+  estado.escalas = (estado.escalas || []).map(e => ({ ...e, musicas: e.musicas || [], roteiro: e.roteiro || "" }));
+  estado.musicas = (estado.musicas || []).map(m => ({ ...m, categoria:m.categoria || "Geral", audio:m.audio || "", video:m.video || "", letra:m.letra || "" }));
+  estado.membros = estado.membros || []; estado.avisos = estado.avisos || [];
+  let musicaEmEdicaoId = null;
+
+  function salvar() {
+    localStorage.setItem("louvorSalvationData", JSON.stringify(estado));
+    renderizarTudo();
+  }
+
+  function trocarAba(aba, btn) {
+    document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(el => el.classList.remove("active"));
+    document.getElementById("tab-" + aba).classList.add("active");
+    btn.classList.add("active");
+  }
+
+  function renderizarSeletorNovaEscala() {
+    const container = document.getElementById("nova-escala-membros");
+    if (!estado.membros.length) {
+      container.innerHTML = `<p style="color:var(--mutado);font-size:0.85rem;">Cadastre integrantes na aba "Equipe" primeiro.</p>`;
+      return;
+    }
+
+    container.innerHTML = `
+      <details class="membros-dropdown">
+        <summary>Selecionar integrantes <span id="novo-selecao-contagem" class="badge badge-azul">${estado.membros.filter(m=>m.disponivel).length} selecionado(s)</span></summary>
+        <div class="membros-dropdown-list">${estado.membros.map(m => `
+          <div class="selecao-membro">
+            <input type="checkbox" id="novo-chk-${m.id}" ${m.disponivel ? "checked" : ""} onchange="atualizarResumoSelecao('novo')">
+            <label for="novo-chk-${m.id}" style="cursor:pointer;">
+              <strong>${m.nome}</strong>
+              ${!m.disponivel ? '<span class="badge badge-vermelho" style="margin-left:6px;">Indisponível</span>' : ''}
+            </label>
+            <input type="text" id="novo-func-${m.id}" value="${m.funcao}" placeholder="Função no culto">
+          </div>
+        `).join("")}</div>
+      </details>`;
+  }
+
+  function atualizarResumoSelecao(prefixo, escalaId=null) {
+    const seletor = prefixo === 'novo' ? `[id^="novo-chk-"]` : `[id^="edit-chk-${escalaId}-"]`;
+    const total = [...document.querySelectorAll(seletor)].filter(c => c.checked).length;
+    const resumo = document.getElementById(prefixo === 'novo' ? 'novo-selecao-contagem' : `edit-selecao-contagem-${escalaId}`);
+    if (resumo) resumo.textContent = `${total} selecionado(s)`;
+  }
+
+  function renderizarSeletorMusicas(containerId, escala=null) {
+    const el=document.getElementById(containerId); if(!el) return;
+    if(!estado.musicas.length){el.innerHTML='<p class="muted">Cadastre músicas na aba Repertório para selecioná-las.</p>';return;}
+    const selecionadas=(escala?.musicas||[]).map(x=>x.musicaId);
+    el.innerHTML=estado.musicas.map(m=>`<label class="selecao-membro"><input type="checkbox" id="${containerId}-chk-${m.id}" ${selecionadas.includes(m.id)?'checked':''}><span><strong>${m.titulo}</strong><br><small>${m.artista} • ${m.tomOriginal} • ${m.bpm} BPM</small></span><span class="muted">${m.categoria||'Geral'}</span></label>`).join('');
+  }
+
+  function coletarMusicas(containerId, escala=null){
+    return estado.musicas.filter(m=>document.getElementById(`${containerId}-chk-${m.id}`)?.checked).map(m=>{
+      const antiga=(escala?.musicas||[]).find(x=>x.musicaId===m.id);
+      return antiga || {musicaId:m.id, transposicao:m.transposicao||0};
+    });
+  }
+
+  function adicionarEscala() {
+    if (!exigirEdicao()) return;
+    const titulo = document.getElementById("escala-titulo").value.trim();
+    const data = document.getElementById("escala-data").value;
+    const som = document.getElementById("escala-som").value.trim() || "A definir";
+    if (!titulo || !data) return alert("Preencha o título e a data/hora do culto.");
+
+    const integrantes = [];
+    estado.membros.forEach(m => {
+      const chk = document.getElementById("novo-chk-" + m.id);
+      const funcInput = document.getElementById("novo-func-" + m.id);
+      if (chk && chk.checked) {
+        integrantes.push({
+          membroId: m.id,
+          funcao: (funcInput && funcInput.value.trim()) || m.funcao,
+          status: "pendente"
+        });
+      }
+    });
+
+    const musicas = coletarMusicas("nova-escala-musicas");
+    estado.escalas.unshift({ id: Date.now(), titulo, data, som, integrantes, musicas, roteiro:"" });
+    document.getElementById("escala-titulo").value = "";
+    document.getElementById("escala-som").value = "";
+    salvar();
+  }
+
+  function alternarEdicaoEscala(escalaId) {
+    if (!exigirEdicao()) return;
+    escalaEmEdicaoId = (escalaEmEdicaoId === escalaId) ? null : escalaId;
+    renderizarTudo();
+  }
+
+  function salvarEquipeEscala(escalaId) {
+    if (!exigirEdicao()) return;
+    const escala = estado.escalas.find(e => e.id === escalaId);
+    if (!escala) return;
+
+    const novoTitulo = document.getElementById(`edit-titulo-${escalaId}`)?.value.trim();
+    const novaData = document.getElementById(`edit-data-${escalaId}`)?.value;
+    const novoSom = document.getElementById(`edit-som-${escalaId}`)?.value.trim();
+
+    if (novoTitulo) escala.titulo = novoTitulo;
+    if (novaData) escala.data = novaData;
+    if (novoSom) escala.som = novoSom;
+
+    const novosIntegrantes = [];
+    estado.membros.forEach(m => {
+      const chk = document.getElementById(`edit-chk-${escalaId}-${m.id}`);
+      const funcInput = document.getElementById(`edit-func-${escalaId}-${m.id}`);
+      if (chk && chk.checked) {
+        const existente = escala.integrantes.find(item => item.membroId === m.id);
+        novosIntegrantes.push({
+          membroId: m.id,
+          funcao: (funcInput && funcInput.value.trim()) || m.funcao,
+          status: existente ? existente.status : "pendente"
+        });
+      }
+    });
+
+    escala.integrantes = novosIntegrantes;
+    escala.musicas = coletarMusicas(`edit-musicas-${escalaId}`, escala);
+    escala.roteiro = document.getElementById(`edit-roteiro-${escalaId}`)?.value || escala.roteiro || "";
+    escalaEmEdicaoId = null;
+    salvar();
+  }
+
+  function excluirEscala(escalaId) {
+    if (!exigirEdicao()) return;
+    if (!confirm("Deseja realmente excluir esta escala?")) return;
+    estado.escalas = estado.escalas.filter(e => e.id !== escalaId);
+    if (escalaEmEdicaoId === escalaId) escalaEmEdicaoId = null;
+    salvar();
+  }
+
+  async function responderEscala(escalaId, membroId, status) {
+    if (usuarioPodeEditar()) {
+      estado.escalas = estado.escalas.map(esc => esc.id === escalaId
+        ? { ...esc, integrantes: esc.integrantes.map(item => item.membroId === membroId ? { ...item, status } : item) }
+        : esc);
+      salvar();
+      return;
+    }
+    if (!usuarioAtual || !perfilAtual || Number(perfilAtual.membroId) !== Number(membroId)) {
+      return alert("Sua conta não está vinculada a este integrante. Peça ao administrador para fazer o vínculo.");
+    }
+    try {
+      await db.collection("confirmacoes").doc(`${escalaId}_${usuarioAtual.uid}`).set({
+        escalaId, membroId, uid: usuarioAtual.uid, status, atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
+      }, { merge: true });
+    } catch (e) { alert("Não foi possível registrar sua resposta: " + mensagemErroFirebase(e)); }
+  }
+
+  function adicionarMusica() {
+    if (!exigirEdicao()) return;
+    const titulo = document.getElementById("musica-titulo").value.trim();
+    const artista = document.getElementById("musica-artista").value.trim() || "Ministério";
+    const tom = document.getElementById("musica-tom").value;
+    const bpm = document.getElementById("musica-bpm").value || "-";
+    const cifra = document.getElementById("musica-cifra").value.trim() || "Sem cifra cadastrada.";
+    if (!titulo) return alert("Informe o nome da música.");
+
+    const dados={titulo,artista,tomOriginal:tom,bpm,cifra,categoria:document.getElementById("musica-categoria").value.trim()||"Geral",audio:document.getElementById("musica-audio").value.trim(),video:document.getElementById("musica-video").value.trim(),letra:document.getElementById("musica-letra").value.trim()};
+    if(musicaEmEdicaoId){const atual=estado.musicas.find(x=>x.id===musicaEmEdicaoId);Object.assign(atual,dados);musicaEmEdicaoId=null;document.querySelector('#tab-repertorio .card-header h2').textContent='Adicionar Música ao Repertório';document.querySelector('#tab-repertorio .btn-primary').textContent='+ Salvar Música';}
+    else estado.musicas.unshift({id:Date.now(),...dados,transposicao:0});
+    document.getElementById("musica-titulo").value = "";
+    document.getElementById("musica-artista").value = "";
+    document.getElementById("musica-cifra").value = "";
+    ["musica-bpm","musica-categoria","musica-audio","musica-video","musica-letra"].forEach(id=>document.getElementById(id).value="");
+    salvar();
+  }
+
+  function transporNota(nota, semitons) {
+    const limpa = MAP_ENHARMONICO[nota] || nota;
+    const idx = NOTAS.indexOf(limpa);
+    if (idx === -1) return nota;
+    const novoIdx = ((idx + semitons) % 12 + 12) % 12;
+    return NOTAS[novoIdx];
+  }
+
+  function transporCifraTexto(texto, semitons) {
+    if (semitons === 0) return texto;
+    return texto.replace(/\b([A-G](#|b)?)(m|maj7|7|sus4|sus2|add9|dim|aug|\/[A-G](#|b)?)?\b/g, (match, raiz, acid, resto = "") => {
+      const transposta = transporNota(raiz, semitons);
+      const baixoMatch = resto.match(/\/([A-G](#|b)?)/);
+      if (baixoMatch) {
+        const baixoTransposto = transporNota(baixoMatch[1], semitons);
+        resto = resto.replace(/\/[A-G](#|b)?/, "/" + baixoTransposto);
+      }
+      return transposta + resto;
+    });
+  }
+
+  function alterarTom(musicaId, delta) {
+    if (!exigirEdicao()) return;
+    estado.musicas = estado.musicas.map(m => {
+      if (m.id === musicaId) m.transposicao += delta;
+      return m;
+    });
+    salvar();
+  }
+
+  function adicionarMembro() {
+    if (!usuarioEhAdmin()) return alert("Somente o administrador pode gerenciar a equipe.");
+    const nome = document.getElementById("membro-nome").value.trim();
+    const funcao = document.getElementById("membro-funcao").value.trim() || "Músico";
+    if (!nome) return alert("Digite o nome do integrante.");
+
+    estado.membros.push({ id: Date.now(), nome, funcao, disponivel: true });
+    document.getElementById("membro-nome").value = "";
+    document.getElementById("membro-funcao").value = "";
+    salvar();
+  }
+
+  function alternarDisponibilidade(id) {
+    if (!usuarioEhAdmin()) return alert("Somente o administrador pode gerenciar a equipe.");
+    estado.membros = estado.membros.map(m => m.id === id ? { ...m, disponivel: !m.disponivel } : m);
+    salvar();
+  }
+
+  function excluirMembro(id) {
+    if (!usuarioEhAdmin()) return alert("Somente o administrador pode gerenciar a equipe.");
+    const membro = estado.membros.find(m => m.id === id);
+    const nome = membro ? membro.nome : "este integrante";
+    if (!confirm(`Deseja realmente excluir ${nome} da equipe?`)) return;
+
+    estado.membros = estado.membros.filter(m => m.id !== id);
+    estado.escalas = estado.escalas.map(esc => ({
+      ...esc,
+      integrantes: esc.integrantes.filter(item => item.membroId !== id)
+    }));
+    salvar();
+  }
+
+  function adicionarAviso() {
+    if (!exigirEdicao()) return;
+    const titulo = document.getElementById("aviso-titulo").value.trim();
+    const texto = document.getElementById("aviso-texto").value.trim();
+    if (!titulo || !texto) return alert("Preencha o título e a mensagem do aviso.");
+    estado.avisos.unshift({ id: Date.now(), titulo, texto });
+    document.getElementById("aviso-titulo").value = "";
+    document.getElementById("aviso-texto").value = "";
+    salvar();
+  }
+
+  function renderizarSetlistHtml(esc){
+    if(!esc.musicas?.length) return '<p class="muted" style="margin-top:10px">Nenhuma música vinculada a esta escala.</p>';
+    return `<div class="setlist"><strong>🎶 Repertório do culto (${esc.musicas.length})</strong>`+esc.musicas.map((item,i)=>{
+      const m=estado.musicas.find(x=>x.id===item.musicaId); if(!m)return '';
+      const tom=transporNota(m.tomOriginal,(item.transposicao||0));
+      return `<div class="setlist-song"><div><strong>${i+1}. ${m.titulo}</strong><br><small>${m.artista} • Tom ${tom} • ${m.bpm} BPM</small></div><div class="tom-controls"><button class="btn btn-outline btn-sm" onclick="alterarTomEscala(${esc.id},${m.id},-1)">−½</button><button class="btn btn-outline btn-sm" onclick="alterarTomEscala(${esc.id},${m.id},1)">+½</button><button class="btn btn-outline btn-sm" onclick="moverMusicaEscala(${esc.id},${i},-1)">↑</button><button class="btn btn-outline btn-sm" onclick="moverMusicaEscala(${esc.id},${i},1)">↓</button><button class="btn btn-outline btn-sm" onclick="verCifraEscala(${esc.id},${m.id})">Cifra</button></div></div>`;
+    }).join('')+'</div>';
+  }
+  function alterarTomEscala(eid,mid,d){if(!exigirEdicao())return;const e=estado.escalas.find(x=>x.id===eid),it=e?.musicas.find(x=>x.musicaId===mid);if(it){it.transposicao=(it.transposicao||0)+d;salvar();}}
+  function moverMusicaEscala(eid,index,d){if(!exigirEdicao())return;const e=estado.escalas.find(x=>x.id===eid);if(!e)return;const n=index+d;if(n<0||n>=e.musicas.length)return;[e.musicas[index],e.musicas[n]]=[e.musicas[n],e.musicas[index]];salvar();}
+  function verCifraEscala(eid,mid){const e=estado.escalas.find(x=>x.id===eid),it=e?.musicas.find(x=>x.musicaId===mid),m=estado.musicas.find(x=>x.id===mid);if(!m)return;const t=it?.transposicao||0;alert(`${m.titulo} — Tom ${transporNota(m.tomOriginal,t)}\n\n${transporCifraTexto(m.cifra,t)}`);}
+  function extrairIdYouTube(url) {
+    if (!url) return null;
+    try {
+      const u = new URL(url);
+      let id = null;
+      if (u.hostname.includes('youtu.be')) id = u.pathname.split('/').filter(Boolean)[0];
+      else if (u.hostname.includes('youtube.com')) {
+        if (u.pathname === '/watch') id = u.searchParams.get('v');
+        else if (u.pathname.startsWith('/embed/') || u.pathname.startsWith('/shorts/')) id = u.pathname.split('/')[2];
+      }
+      return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+    } catch (_) { return null; }
+  }
+
+  function gerarPlaylistYouTube(escalaId) {
+    const escala = estado.escalas.find(e => e.id === escalaId);
+    if (!escala) return;
+    if (!escala.musicas?.length) return alert('Esta escala ainda não possui músicas no repertório.');
+    const videos = escala.musicas.map(item => {
+      const musica = estado.musicas.find(m => m.id === item.musicaId);
+      if (!musica) return null;
+      return { titulo: musica.titulo, id: extrairIdYouTube(musica.video) || extrairIdYouTube(musica.audio) };
+    }).filter(Boolean);
+    const ids = videos.filter(v => v.id).map(v => v.id);
+    const semLink = videos.filter(v => !v.id).map(v => v.titulo);
+    if (!ids.length) {
+      return alert('Nenhum link de vídeo válido do YouTube foi encontrado nesta escala. Cadastre o link do vídeo no campo “Link do vídeo” de cada música e tente novamente.');
+    }
+    if (semLink.length) {
+      const continuar = confirm(`${ids.length} vídeo(s) serão incluídos. ${semLink.length} música(s) sem link válido ficarão de fora:
+
+${semLink.join(String.fromCharCode(10))}
+
+Deseja continuar?`);
+      if (!continuar) return;
+    }
+    // O endpoint watch_videos monta uma fila temporária com os vídeos informados.
+    const url = `https://www.youtube.com/watch_videos?video_ids=${encodeURIComponent(ids.join(','))}`;
+    window.open(url, '_blank', 'noopener');
+  }
+
+  function textoEscala(e){const d=e.data?new Date(e.data).toLocaleString('pt-BR'):'A definir';let out=`${e.titulo}\n${d}\nPassagem de som: ${e.som||'A definir'}\n\nEQUIPE\n`;out+=(e.integrantes||[]).map(i=>{const m=estado.membros.find(x=>x.id===i.membroId);return m?`• ${m.nome} — ${i.funcao} (${i.status||'pendente'})`:''}).filter(Boolean).join('\n');out+='\n\nREPERTÓRIO\n';out+=(e.musicas||[]).map((i,n)=>{const m=estado.musicas.find(x=>x.id===i.musicaId);return m?`${n+1}. ${m.titulo} — ${m.artista} | Tom ${transporNota(m.tomOriginal,i.transposicao||0)} | ${m.bpm} BPM`:''}).filter(Boolean).join('\n');if(e.roteiro)out+='\n\nROTEIRO\n'+e.roteiro;return out;}
+  async function compartilharEscala(id){const e=estado.escalas.find(x=>x.id===id);if(!e)return;const txt=textoEscala(e);if(navigator.share){try{await navigator.share({title:e.titulo,text:txt});}catch(err){}}else{await navigator.clipboard?.writeText(txt);alert('Resumo copiado para compartilhar.');}}
+  function duplicarEscala(id){if(!exigirEdicao())return;const e=estado.escalas.find(x=>x.id===id);if(!e)return;estado.escalas.unshift({...JSON.parse(JSON.stringify(e)),id:Date.now(),titulo:e.titulo+' (cópia)',integrantes:e.integrantes.map(i=>({...i,status:'pendente'}))});salvar();}
+
+  function renderizarMusicas(){
+    const el=document.getElementById('lista-musicas');if(!el)return;
+    const q=(document.getElementById('busca-musica')?.value||'').toLowerCase();
+    const lista=estado.musicas.filter(m=>[m.titulo,m.artista,m.categoria].join(' ').toLowerCase().includes(q));
+    el.innerHTML=lista.map(m=>{const tom=transporNota(m.tomOriginal,m.transposicao||0),cifra=transporCifraTexto(m.cifra,m.transposicao||0);return `<div class="card"><div class="card-header"><div><h3>${m.titulo}</h3><p class="muted">${m.artista} • ${m.categoria||'Geral'} • 🥁 ${m.bpm} BPM</p></div><div class="tom-controls"><button class="btn btn-outline" onclick="alterarTom(${m.id},-1)">−½ Tom</button><span class="badge badge-azul">Tom: ${tom}</span><button class="btn btn-outline" onclick="alterarTom(${m.id},1)">+½ Tom</button></div></div><div class="cifra-box">${cifra}</div><div class="song-links">${m.audio?`<a href="${m.audio}" target="_blank" rel="noopener">▶ Áudio</a>`:''}${m.video?`<a href="${m.video}" target="_blank" rel="noopener">▷ Vídeo</a>`:''}${m.letra?`<a href="${m.letra}" target="_blank" rel="noopener">♫ Letra / cifra</a>`:''}</div><div class="toolbar"><button class="btn btn-outline btn-sm" onclick="editarMusica(${m.id})">Editar</button><button class="btn btn-danger btn-sm" onclick="excluirMusica(${m.id})">Excluir</button></div></div>`}).join('')||'<div class="card muted">Nenhuma música encontrada.</div>';
+  }
+  function editarMusica(id){if(!exigirEdicao())return;const m=estado.musicas.find(x=>x.id===id);if(!m)return;document.getElementById('musica-titulo').value=m.titulo;document.getElementById('musica-artista').value=m.artista;document.getElementById('musica-tom').value=m.tomOriginal;document.getElementById('musica-bpm').value=m.bpm==='-'?'':m.bpm;document.getElementById('musica-categoria').value=m.categoria||'';document.getElementById('musica-audio').value=m.audio||'';document.getElementById('musica-video').value=m.video||'';document.getElementById('musica-letra').value=m.letra||'';document.getElementById('musica-cifra').value=m.cifra;musicaEmEdicaoId=id;document.querySelector('#tab-repertorio .card-header h2').textContent='Editar Música';document.querySelector('#tab-repertorio .btn-primary').textContent='Salvar alterações';window.scrollTo({top:0,behavior:'smooth'});}
+  function excluirMusica(id){if(!exigirEdicao())return;const m=estado.musicas.find(x=>x.id===id);if(!confirm(`Excluir a música ${m?.titulo||''}? Ela também será retirada das escalas.`))return;estado.musicas=estado.musicas.filter(x=>x.id!==id);estado.escalas.forEach(e=>e.musicas=(e.musicas||[]).filter(x=>x.musicaId!==id));salvar();}
+  function exportarRepertorio(){const blob=new Blob([JSON.stringify(estado.musicas,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='repertorio-louvor-salvation.json';a.click();URL.revokeObjectURL(a.href);}
+  function importarRepertorio(ev){if(!exigirEdicao())return;const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const arr=JSON.parse(r.result);if(!Array.isArray(arr))throw Error();const existentes=new Set(estado.musicas.map(m=>m.titulo.toLowerCase()));arr.forEach(m=>{if(m.titulo&&!existentes.has(m.titulo.toLowerCase()))estado.musicas.push({...m,id:Date.now()+Math.random(),categoria:m.categoria||'Importada'});});salvar();alert('Repertório importado.');}catch(e){alert('Arquivo inválido.');}};r.readAsText(f);}
+
+  function renderizarTudo() {
+    renderizarSeletorNovaEscala();
+    renderizarSeletorMusicas("nova-escala-musicas");
+
+    // Escalas
+    const elEscalas = document.getElementById("lista-escalas");
+    elEscalas.innerHTML = estado.escalas.map(esc => {
+      const dataFormatada = esc.data
+        ? new Date(esc.data).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })
+        : "Data a definir";
+      const emEdicao = escalaEmEdicaoId === esc.id;
+
+      const listaIntegrantesHtml = esc.integrantes.length
+        ? esc.integrantes.map(item => {
+            const membro = estado.membros.find(m => m.id === item.membroId);
+            if (!membro) return "";
+            const st = (typeof statusDoIntegrante === "function" ? statusDoIntegrante(esc.id, membro.id, item.status || "pendente") : (item.status || "pendente"));
+            const podeResponder = (typeof usuarioPodeEditar === "function" && usuarioPodeEditar()) || (typeof perfilAtual !== "undefined" && perfilAtual && Number(perfilAtual.membroId) === Number(membro.id));
+            const badgeClass = st === "confirmado" ? "badge-verde" : st === "recusado" ? "badge-vermelho" : "badge-amarelo";
+            return `
+              <div class="membro-item">
+                <div>
+                  <strong>${membro.nome}</strong>
+                  <span style="color:var(--mutado);font-size:0.85rem;">(${item.funcao})</span>
+                  ${!membro.disponivel ? '<span class="badge badge-vermelho">Indisponível</span>' : ''}
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="badge ${badgeClass}">${st.toUpperCase()}</span>
+                  ${podeResponder ? `<button class="btn btn-success btn-sm" onclick="responderEscala(${esc.id}, ${membro.id}, 'confirmado')">Confirmar</button><button class="btn btn-danger btn-sm" onclick="responderEscala(${esc.id}, ${membro.id}, 'recusado')">Recusar</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<p style="color:var(--mutado);font-size:0.88rem;padding:8px 0;">Nenhum integrante escalado ainda. Clique em <strong>Editar Escala</strong> para adicionar a equipe.</p>`;
+
+      const painelEdicaoHtml = emEdicao ? `
+        <div class="editor-equipe">
+          <strong style="display:block;margin-bottom:8px;">Editar Detalhes e Equipe da Escala</strong>
+          <div class="form-grid">
+            <input type="text" id="edit-titulo-${esc.id}" value="${esc.titulo}" placeholder="Título do culto">
+            <input type="datetime-local" id="edit-data-${esc.id}" value="${esc.data || ""}">
+            <input type="text" id="edit-som-${esc.id}" value="${esc.som || ""}" placeholder="Passagem de som">
+          </div>
+          ${estado.membros.length
+            ? `<details class="membros-dropdown">
+                <summary>Selecionar integrantes <span id="edit-selecao-contagem-${esc.id}" class="badge badge-azul">${esc.integrantes.length} selecionado(s)</span></summary>
+                <div class="membros-dropdown-list">${estado.membros.map(m => {
+                  const escalado = esc.integrantes.find(item => item.membroId === m.id);
+                  const funcaoAtual = escalado ? escalado.funcao : m.funcao;
+                  return `
+                    <div class="selecao-membro">
+                      <input type="checkbox" id="edit-chk-${esc.id}-${m.id}" ${escalado ? "checked" : ""} onchange="atualizarResumoSelecao('edit',${esc.id})">
+                      <label for="edit-chk-${esc.id}-${m.id}" style="cursor:pointer;">
+                        <strong>${m.nome}</strong>
+                        ${!m.disponivel ? '<span class="badge badge-vermelho" style="margin-left:6px;">Indisponível</span>' : ''}
+                      </label>
+                      <input type="text" id="edit-func-${esc.id}-${m.id}" value="${funcaoAtual}" placeholder="Função no culto">
+                    </div>`;
+                }).join("")}</div>
+              </details>`
+            : `<p style="color:var(--mutado);font-size:0.85rem;">Cadastre integrantes na aba "Equipe" para escalá-los aqui.</p>`
+          }
+          <div class="setlist">
+            <strong>🎵 Repertório da escala</strong>
+            <div id="edit-musicas-${esc.id}"></div>
+            <label class="muted" for="edit-roteiro-${esc.id}">Roteiro / observações do culto</label>
+            <textarea id="edit-roteiro-${esc.id}" placeholder="Ex.: Abertura, oração, momento de louvor, ministração...">${esc.roteiro || ""}</textarea>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+            <button class="btn btn-success btn-sm" onclick="salvarEquipeEscala(${esc.id})">Salvar equipe e repertório</button>
+            <button class="btn btn-outline btn-sm" onclick="alternarEdicaoEscala(${esc.id})">Cancelar</button>
+          </div>
+        </div>
+      ` : "";
+
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>${esc.titulo}</h3>
+              <p style="color:var(--mutado);font-size:0.85rem;">📅 ${dataFormatada} • 🎛️ Som: ${esc.som}</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-outline btn-sm" onclick="alternarEdicaoEscala(${esc.id})">
+                ${emEdicao ? "Fechar Edição" : "✏️ Editar Escala / Equipe"}
+              </button>
+              <button class="btn btn-danger btn-sm" onclick="excluirEscala(${esc.id})">Excluir</button>
+            </div>
+          </div>
+          ${painelEdicaoHtml}
+          ${renderizarSetlistHtml(esc)}
+          <div class="toolbar"><button class="btn btn-outline btn-sm" onclick="compartilharEscala(${esc.id})">Compartilhar escala</button><button class="btn btn-outline btn-sm" onclick="gerarPlaylistYouTube(${esc.id})">🎬 Gerar playlist do YouTube</button><button class="btn btn-outline btn-sm" onclick="duplicarEscala(${esc.id})">Duplicar</button></div>
+          <div style="margin-top:10px;">
+            ${listaIntegrantesHtml}
+          </div>
+        </div>
+      `;
+    }).join("");
+    estado.escalas.filter(e=>escalaEmEdicaoId===e.id).forEach(e=>renderizarSeletorMusicas(`edit-musicas-${e.id}`,e));
+
+    // Repertório
+    renderizarMusicas();
+    /* const elMusicas = document.getElementById("lista-musicas");
+    elMusicas.innerHTML = estado.musicas.map(m => {
+      const tomAtual = transporNota(m.tomOriginal, m.transposicao);
+      const cifraAtual = transporCifraTexto(m.cifra, m.transposicao);
+      return `
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>${m.titulo}</h3>
+              <p style="color:var(--mutado);font-size:0.85rem;">${m.artista} • 🥁 ${m.bpm} BPM</p>
+            </div>
+            <div class="tom-controls">
+              <button class="btn btn-outline" onclick="alterarTom(${m.id}, -1)">-½ Tom</button>
+              <span class="badge badge-azul">Tom: ${tomAtual} (${m.transposicao >= 0 ? "+" + m.transposicao : m.transposicao})</span>
+              <button class="btn btn-outline" onclick="alterarTom(${m.id}, 1)">+½ Tom</button>
+            </div>
+          </div>
+          <div class="cifra-box">${cifraAtual}</div>
+        </div>
+      `;
+    }).join(""); */
+
+    // Equipe
+    const elMembros = document.getElementById("lista-membros");
+    elMembros.innerHTML = `<h3 style="margin-bottom:10px;">Integrantes e Disponibilidade</h3>` + (
+      estado.membros.length
+        ? estado.membros.map(m => `
+            <div class="membro-item">
+              <div>
+                <strong>${m.nome}</strong> — <span style="color:var(--mutado);">${m.funcao}</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm ${m.disponivel ? "btn-success" : "btn-danger"}" onclick="alternarDisponibilidade(${m.id})">
+                  ${m.disponivel ? "Disponível" : "Indisponível"}
+                </button>
+                <button class="btn btn-outline btn-sm" style="color:var(--vermelho);border-color:#fecaca;" onclick="excluirMembro(${m.id})">
+                  🗑️ Excluir
+                </button>
+              </div>
+            </div>
+          `).join("")
+        : `<p style="color:var(--mutado);font-size:0.88rem;">Nenhum integrante cadastrado no momento.</p>`
+    );
+
+    // Avisos
+    const elAvisos = document.getElementById("lista-avisos");
+    elAvisos.innerHTML = estado.avisos.map(a => `
+      <div class="card">
+        <h3>📢 ${a.titulo}</h3>
+        <p style="margin-top:6px;color:var(--mutado);">${a.texto}</p>
+      </div>
+    `).join("");
+    if (typeof aplicarPermissoesUI === "function") aplicarPermissoesUI();
+  }
+
+  renderizarTudo();
+</script>
+
+<!-- Firebase compat SDK: mantido sem etapa de compilação para funcionar no GitHub Pages. -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+// 1) Substitua os valores abaixo pelos dados do seu projeto Firebase (Configurações do app Web).
+const firebaseConfig = {
+  apiKey: "AIzaSyDPzMs-VGgaxKsG8pk8gfIntUb4scLBLN8",
+  authDomain: "louvor-salvation.firebaseapp.com",
+  projectId: "louvor-salvation",
+  storageBucket: "louvor-salvation.firebasestorage.app",
+  messagingSenderId: "764924969088",
+  appId: "1:764924969088:web:53452b3466e1e78a672665",
+  measurementId: "G-ZWYRFDMNGK"
+};
+
+let db = null, auth = null, usuarioAtual = null, perfilAtual = null;
+let confirmacoesCache = {};
+let canceladores = [];
+let filaSalvamento = Promise.resolve();
+let usuariosCache = [];
+
+function aplicarPermissoesUI() {
+  if(!perfilAtual) return;
+  const admin=usuarioEhAdmin(), editor=usuarioPodeEditar();
+  const formMusica=document.querySelector('#tab-repertorio > .card'); if(formMusica) formMusica.style.display=editor?'':'none';
+  const formMembro=document.querySelector('#tab-equipe > .card'); if(formMembro) formMembro.style.display=admin?'':'none';
+  const formAviso=document.querySelector('#tab-avisos > .card'); if(formAviso) formAviso.style.display=editor?'':'none';
+  document.querySelectorAll('#tab-equipe #lista-membros .btn').forEach(b=>b.style.display=admin?'':'none');
+  document.querySelectorAll('#lista-escalas .card-header .btn-danger, #lista-escalas .card-header .btn-outline').forEach(b=>{ if((b.getAttribute('onclick')||'').includes('alternarEdicaoEscala')||(b.getAttribute('onclick')||'').includes('excluirEscala')) b.style.display=editor?'':'none'; });
+  document.querySelectorAll('#lista-escalas .card > .toolbar button').forEach(b=>{if((b.getAttribute('onclick')||'').includes('duplicarEscala'))b.style.display=editor?'':'none';});
+  document.querySelectorAll('#lista-musicas .toolbar button').forEach(b=>b.style.display=editor?'':'none');
+  document.querySelectorAll('#tab-repertorio .toolbar button').forEach(b=>b.style.display=editor?'':'none');
+  const logout=document.getElementById('logout-button'); if(logout) logout.style.display='inline-block';
+}
+
+function firebaseConfigurado() {
+  return firebaseConfig.apiKey !== "COLOQUE_SUA_API_KEY" && firebaseConfig.projectId !== "SEU-PROJETO";
+}
+function mensagemErroFirebase(e) {
+  const map = {
+    "auth/invalid-credential":"E-mail ou senha incorretos.",
+    "auth/email-already-in-use":"Este e-mail já possui cadastro.",
+    "auth/weak-password":"A senha deve ter pelo menos 6 caracteres.",
+    "auth/invalid-email":"Informe um e-mail válido.",
+    "permission-denied":"Acesso não autorizado. Verifique seu perfil e as regras do Firestore."
+  };
+  return map[e?.code] || e?.message || "Erro inesperado.";
+}
+function mensagemAuth(txt) { const el=document.getElementById("auth-message"); if(el) el.textContent=txt; }
+function usuarioEhAdmin() { return perfilAtual?.role === "admin"; }
+function usuarioEhLider() { return perfilAtual?.role === "lider"; }
+function usuarioPodeEditar() { return !!perfilAtual?.active && (usuarioEhAdmin() || usuarioEhLider()); }
+function exigirEdicao() { if (!usuarioPodeEditar()) { alert("Seu perfil tem acesso somente para consulta e confirmação da própria escala."); return false; } return true; }
+function statusDoIntegrante(escalaId, membroId, padrao) {
+  const c = Object.values(confirmacoesCache).find(x => Number(x.escalaId)===Number(escalaId) && Number(x.membroId)===Number(membroId));
+  return c?.status || padrao;
+}
+
+function importarBackupAntigo() {
+  const campo=document.getElementById("backup-antigo");
+  try {
+    const dados=JSON.parse(campo.value);
+    if(!dados || !Array.isArray(dados.membros) || !Array.isArray(dados.escalas) || !Array.isArray(dados.musicas) || !Array.isArray(dados.avisos)) throw new Error("O JSON não contém as listas esperadas (membros, escalas, musicas e avisos).");
+    localStorage.setItem("louvorSalvationData",JSON.stringify(dados));
+    estado={...estado,...dados};
+    renderizarTudo();
+    mensagemAuth("Backup importado neste navegador. Agora entre com a conta que será o primeiro administrador para enviar os dados à nuvem.");
+  } catch(e) { mensagemAuth("Não foi possível importar o backup: "+e.message); }
+}
+
+async function entrar() {
+  if (!auth) return mensagemAuth("Antes do primeiro acesso, configure o Firebase no início do bloco de integração deste arquivo.");
+  const email=document.getElementById("auth-email").value.trim();
+  const senha=document.getElementById("auth-password").value;
+  try { await auth.signInWithEmailAndPassword(email,senha); mensagemAuth("Acesso realizado."); }
+  catch(e) { mensagemAuth(mensagemErroFirebase(e)); }
+}
+async function cadastrarConta() {
+  if (!auth) return mensagemAuth("Configure primeiro o Firebase no arquivo HTML.");
+  const email=document.getElementById("auth-email").value.trim();
+  const senha=document.getElementById("auth-password").value;
+  if (!email || senha.length<6) return mensagemAuth("Informe e-mail válido e senha com pelo menos 6 caracteres.");
+  try {
+    const cred=await auth.createUserWithEmailAndPassword(email,senha);
+    await db.collection("usuarios").doc(cred.user.uid).set({email, role:"integrante", active:false, membroId:null, criadoEm:firebase.firestore.FieldValue.serverTimestamp()});
+    await auth.signOut();
+    mensagemAuth("Cadastro criado. Aguarde o administrador ativar sua conta e vinculá-la ao seu nome na equipe.");
+  } catch(e) { mensagemAuth(mensagemErroFirebase(e)); }
+}
+async function sair() { if(auth) await auth.signOut(); }
+
+function pararListeners() { canceladores.forEach(fn=>fn()); canceladores=[]; }
+function setStatusNuvem(txt) { const el=document.getElementById("cloud-status"); if(el) el.textContent=txt; }
+
+async function sincronizarColecao(nome, itens) {
+  const ref=db.collection(nome);
+  const snapshot=await ref.get();
+  const existentes=new Set(snapshot.docs.map(d=>d.id));
+  const atuais=new Set(itens.map(x=>String(x.id)));
+  let batch=db.batch(), ops=0;
+  for (const item of itens) { batch.set(ref.doc(String(item.id)), item); ops++; if(ops>=450){await batch.commit();batch=db.batch();ops=0;} }
+  for (const id of existentes) if(!atuais.has(id)){batch.delete(ref.doc(id));ops++;if(ops>=450){await batch.commit();batch=db.batch();ops=0;}}
+  if(ops) await batch.commit();
+}
+async function sincronizarTudo() {
+  await sincronizarColecao("membros",estado.membros||[]);
+  await sincronizarColecao("escalas",estado.escalas||[]);
+  await sincronizarColecao("musicas",estado.musicas||[]);
+  await sincronizarColecao("avisos",estado.avisos||[]);
+}
+function salvarNaNuvem() {
+  localStorage.setItem("louvorSalvationData",JSON.stringify(estado));
+  renderizarTudo();
+  if(!db || !usuarioPodeEditar()) return;
+  filaSalvamento=filaSalvamento.then(()=>sincronizarTudo()).then(()=>setStatusNuvem("☁ Sincronizado")).catch(e=>{setStatusNuvem("Falha na sincronização");console.error(e);alert("Erro ao salvar na nuvem: "+mensagemErroFirebase(e));});
+}
+// Substitui o salvamento local da versão anterior pelo salvamento compartilhado.
+salvar = salvarNaNuvem;
+
+function renderizarUsuariosAdmin() {
+  const box=document.getElementById("admin-usuarios");
+  const lista=document.getElementById("lista-usuarios");
+  if(!box || !lista) return;
+  box.style.display=usuarioEhAdmin()?"block":"none";
+  if(!usuarioEhAdmin()) return;
+  if(!usuariosCache.length){lista.innerHTML='<p class="muted">Nenhuma conta cadastrada além da atual.</p>';return;}
+  lista.innerHTML=usuariosCache.map(u=>{
+    const membroOpts=['<option value="">Não vinculado</option>',...(estado.membros||[]).map(m=>`<option value="${m.id}" ${String(u.membroId)===String(m.id)?'selected':''}>${m.nome}</option>`)].join('');
+    return `<div class="user-admin-row"><strong>${u.email||u.uid}</strong><select id="role-${u.uid}"><option value="integrante" ${u.role==='integrante'?'selected':''}>Integrante</option><option value="lider" ${u.role==='lider'?'selected':''}>Líder</option><option value="admin" ${u.role==='admin'?'selected':''}>Administrador</option></select><select id="membro-${u.uid}">${membroOpts}</select><label style="font-size:.8rem"><input id="ativo-${u.uid}" type="checkbox" style="width:auto" ${u.active?'checked':''}> Ativo</label><button class="btn btn-primary btn-sm" onclick="salvarPermissaoUsuario('${u.uid}')">Salvar</button></div>`;
+  }).join('');
+}
+async function salvarPermissaoUsuario(uid) {
+  if(!usuarioEhAdmin()) return;
+  const role=document.getElementById(`role-${uid}`).value;
+  const membroVal=document.getElementById(`membro-${uid}`).value;
+  const active=document.getElementById(`ativo-${uid}`).checked;
+  const membroId=membroVal?Number(membroVal):null;
+  try {
+    await db.collection("usuarios").doc(uid).update({role,active,membroId});
+    alert("Permissões atualizadas.");
+  } catch(e) { alert(mensagemErroFirebase(e)); }
+}
+
+function iniciarListeners() {
+  pararListeners();
+  const colecoes=["membros","escalas","musicas","avisos"];
+  colecoes.forEach(nome=>{
+    const unsub=db.collection(nome).onSnapshot(snap=>{
+      estado[nome]=snap.docs.map(d=>d.data());
+      if(nome==="escalas") estado.escalas=estado.escalas.map(e=>({...e,musicas:e.musicas||[],integrantes:e.integrantes||[],roteiro:e.roteiro||""}));
+      if(nome==="musicas") estado.musicas=estado.musicas.map(m=>({...m,categoria:m.categoria||"Geral",audio:m.audio||"",video:m.video||"",letra:m.letra||""}));
+      localStorage.setItem("louvorSalvationData",JSON.stringify(estado));
+      renderizarTudo(); renderizarUsuariosAdmin();
+      setStatusNuvem("☁ Dados compartilhados em tempo real");
+    },e=>{setStatusNuvem("Erro de leitura");console.error(e);});
+    canceladores.push(unsub);
+  });
+  let q=db.collection("confirmacoes");
+  if(!usuarioPodeEditar()) q=q.where("uid","==",usuarioAtual.uid);
+  canceladores.push(q.onSnapshot(snap=>{
+    confirmacoesCache={}; snap.docs.forEach(d=>confirmacoesCache[d.id]=d.data()); renderizarTudo();
+  },e=>console.error(e)));
+  if(usuarioEhAdmin()) {
+    canceladores.push(db.collection("usuarios").onSnapshot(snap=>{
+      usuariosCache=snap.docs.map(d=>({uid:d.id,...d.data()})); renderizarUsuariosAdmin();
+    },e=>console.error(e)));
+  } else { usuariosCache=[]; renderizarUsuariosAdmin(); }
+}
+
+async function prepararConta(user) {
+  usuarioAtual=user;
+  const doc=await db.collection("usuarios").doc(user.uid).get();
+  if(!doc.exists) {
+    document.body.classList.remove("authenticated");
+    mensagemAuth("Conta sem perfil de equipe. Peça ao administrador para verificar seu cadastro.");
+    return;
+  }
+  perfilAtual=doc.data();
+  if(!perfilAtual.active) {
+    document.body.classList.remove("authenticated");
+    mensagemAuth("Sua conta foi criada, mas ainda aguarda ativação do administrador.");
+    return;
+  }
+  // Migração única: o primeiro administrador importa os dados locais para a nuvem.
+  const configRef=db.collection("configuracao").doc("aplicativo");
+  const configSnap=await configRef.get();
+  if(!configSnap.exists && usuarioEhAdmin()) {
+    const local=JSON.parse(localStorage.getItem("louvorSalvationData")||"null");
+    if(local) { estado={...estado,...local}; await sincronizarTudo(); }
+    await configRef.set({inicializado:true,criadoEm:firebase.firestore.FieldValue.serverTimestamp()});
+  }
+  if(!configSnap.exists && !usuarioEhAdmin()) {
+    document.body.classList.remove("authenticated");
+    mensagemAuth("O aplicativo ainda está sendo configurado pelo administrador. Tente novamente mais tarde.");
+    return;
+  }
+  document.body.classList.add("authenticated");
+  setStatusNuvem("☁ Conectado como "+(perfilAtual.role||"integrante"));
+  iniciarListeners();
+  renderizarTudo();
+}
+
+if(firebaseConfigurado()) {
+  try {
+    firebase.initializeApp(firebaseConfig);
+    auth=firebase.auth(); db=firebase.firestore();
+    auth.onAuthStateChanged(user=>{
+      if(!user){usuarioAtual=null;perfilAtual=null;pararListeners();document.body.classList.remove("authenticated");mensagemAuth("Entre com seu e-mail e senha para continuar.");return;}
+      prepararConta(user).catch(e=>{console.error(e);document.body.classList.remove("authenticated");mensagemAuth("Não foi possível carregar seu perfil: "+mensagemErroFirebase(e));});
+    });
+  } catch(e) { mensagemAuth("Erro ao iniciar Firebase: "+e.message); }
+} else {
+  mensagemAuth("Integração preparada. Falta inserir a configuração do seu projeto Firebase neste arquivo.");
+}
+</script>
+
+</body>
+</html>
