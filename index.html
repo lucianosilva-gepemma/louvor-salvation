@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Louvor Salvation — Comunidade da Igreja de Deus (Santarém - PA)</title>
+  <title>Louvor Salvation — Gestão Multi-Igrejas (versão de desenvolvimento)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%231034a6'/%3E%3Cstop offset='50%25' stop-color='%23e11d48'/%3E%3Cstop offset='100%25' stop-color='%23facc15'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='92' fill='%23ffffff' stroke='url(%23g)' stroke-width='8'/%3E%3Cpath d='M82 65 L82 125 A12 9 0 1 1 70 116 L70 72 L95 62 L95 70 Z' fill='%231034a6'/%3E%3Cpath d='M98 72 L98 132 A12 9 0 1 1 86 123 L86 79 L111 69 L111 77 Z' fill='%23dc2626'/%3E%3Cpath d='M114 79 L114 139 A12 9 0 1 1 102 130 L102 86 L127 76 L127 84 Z' fill='%23facc15'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -376,6 +376,66 @@
       .auth-card .toolbar { grid-template-columns:1fr; }
     }
 
+
+    /* Salvation IA e seletor compacto de repertório */
+    .musicas-dropdown { background:#fff; border:1px solid var(--borda); border-radius:10px; margin:8px 0; overflow:hidden; }
+    .musicas-dropdown summary { cursor:pointer; list-style:none; padding:11px 13px; font-weight:700; color:var(--azul); display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .musicas-dropdown summary::-webkit-details-marker { display:none; }
+    .musicas-dropdown summary::after { content:"▾"; font-size:1rem; }
+    .musicas-dropdown[open] summary { border-bottom:1px solid var(--borda); background:#f8fafc; }
+    .musicas-dropdown[open] summary::after { content:"▴"; }
+    .musicas-dropdown-list { padding:8px; max-height:250px; overflow-y:auto; }
+    .musica-opcao { display:grid; grid-template-columns:20px minmax(0,1fr) auto; align-items:center; gap:10px; padding:9px; background:#fff; border:1px solid var(--borda); border-radius:8px; margin-bottom:7px; cursor:pointer; }
+    .musica-opcao:last-child { margin-bottom:0; }
+    .musica-opcao input[type=checkbox] { width:18px; height:18px; cursor:pointer; }
+    .musica-opcao small { color:var(--mutado); }
+    .import-preview { display:none; margin-top:14px; border:1px solid var(--borda); border-radius:12px; padding:14px; background:#fff; }
+    .import-preview.visivel { display:block; }
+    .import-table-wrap { max-height:330px; overflow:auto; margin:10px 0; border:1px solid var(--borda); border-radius:8px; }
+    .import-table { width:100%; border-collapse:collapse; font-size:.82rem; }
+    .import-table th,.import-table td { padding:8px; border-bottom:1px solid var(--borda); text-align:left; white-space:nowrap; }
+    .import-table th { position:sticky; top:0; background:#eef3f8; z-index:1; }
+    .import-status { color:var(--mutado); font-size:.88rem; margin:8px 0; }
+    .ia-launch { color:#fff !important; background:linear-gradient(135deg,#6541c8,#243e79) !important; }
+    .ia-modal { display:none; position:fixed; inset:0; z-index:100; background:rgba(12,20,40,.58); padding:16px; align-items:center; justify-content:center; }
+    .ia-modal.aberto { display:flex; }
+    .ia-window { width:min(100%,650px); max-height:min(88vh,760px); display:flex; flex-direction:column; background:#fff; border-radius:18px; overflow:hidden; box-shadow:0 24px 80px #0004; }
+    .ia-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:16px 18px; color:#fff; background:linear-gradient(120deg,#172554,#5141a5); }
+    .ia-head h2 { font-size:1.08rem; }
+    .ia-body { padding:16px; overflow:auto; flex:1; background:#f7f8fc; }
+    .ia-msg { max-width:92%; padding:11px 13px; margin:8px 0; border-radius:13px; line-height:1.45; white-space:pre-wrap; font-size:.92rem; }
+    .ia-msg.bot { background:#fff; border:1px solid #e3e7ef; }
+    .ia-msg.user { margin-left:auto; color:#fff; background:#263e78; }
+    .ia-compose { display:flex; gap:8px; padding:12px; border-top:1px solid var(--borda); background:#fff; }
+    .ia-compose input { flex:1; min-width:0; }
+    .ia-hint { color:var(--mutado); font-size:.78rem; padding:0 14px 12px; background:#fff; }
+    @media(max-width:560px){ .musica-opcao { grid-template-columns:20px minmax(0,1fr); } .musica-opcao .muted { grid-column:2; } .ia-modal { padding:8px; } .ia-window { max-height:94vh; } }
+
+
+    /* Virtual Sound Studio */
+    .vs-intro { border-top:4px solid var(--azul); }
+    .vs-notice,.vs-output-note { background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;padding:10px 12px;border-radius:9px;font-size:.82rem;margin-top:12px;line-height:1.45; }
+    .vs-hint,.vs-output-note { color:var(--mutado);font-size:.8rem;margin:8px 0 12px;line-height:1.45; }
+    .vs-track-list { display:grid;gap:9px;margin-top:12px; }
+    .vs-track { border:1px solid var(--borda);border-radius:11px;padding:11px;background:#f8fafc;display:grid;grid-template-columns:minmax(130px,1.3fr) minmax(100px,1fr) minmax(100px,1fr);gap:9px;align-items:center; }
+    .vs-track strong { overflow-wrap:anywhere; }
+    .vs-track small { color:var(--mutado);display:block; }
+    .vs-track label,.vs-mixer-head label { font-size:.78rem;color:var(--mutado);display:flex;align-items:center;gap:7px; }
+    .vs-track input[type=range],.vs-mixer-head input[type=range] { padding:0; }
+    .vs-track select { padding:7px; }
+    .vs-track-controls { display:flex;gap:6px;flex-wrap:wrap;align-items:center; }
+    .vs-actions,.vs-transport,.vs-mixer-head { display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px; }
+    .vs-transport { justify-content:center;background:#0f172a;border-radius:12px;padding:13px;color:white; }
+    .vs-transport #vs-clock { font-variant-numeric:tabular-nums;font-weight:700;margin-left:auto; }
+    #vs-seek { margin:14px 0;width:100%; }
+    .vs-mixer-head { justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--borda); }
+    .vs-regions { display:flex;gap:7px;flex-wrap:wrap;margin:8px 0; }
+    .vs-project { display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--borda); }
+    .vs-project:last-child { border-bottom:0; }
+    .vs-project p { color:var(--mutado);font-size:.8rem;margin-top:3px; }
+    .vs-project-actions { display:flex;gap:6px;flex-wrap:wrap; }
+    @media(max-width:620px) { .vs-track { grid-template-columns:1fr 1fr; } .vs-track .vs-track-name { grid-column:1/-1; } .vs-project { align-items:flex-start;flex-direction:column; } .vs-transport #vs-clock { margin-left:0; } }
+
   </style>
 </head>
 <body>
@@ -389,6 +449,10 @@
     <div class="form-grid">
       <input id="auth-email" type="email" autocomplete="username" placeholder="Seu e-mail">
       <input id="auth-password" type="password" autocomplete="current-password" placeholder="Senha (mínimo de 6 caracteres)">
+      <label for="auth-igreja">Igreja</label>
+      <select id="auth-igreja"><option value="comunidade-igreja-de-deus-santarem">Comunidade da Igreja de Deus - Santarém</option></select>
+      <button type="button" class="btn btn-outline" onclick="mostrarPedidoIgreja()">Solicitar cadastro de uma nova igreja</button>
+      <div id="pedido-igreja" style="display:none"><input id="pedido-igreja-nome" placeholder="Nome da igreja"><button type="button" class="btn btn-primary" onclick="solicitarIgreja()">Enviar solicitação</button></div>
     </div>
     <div class="toolbar">
       <button class="btn btn-primary" onclick="entrar()">Entrar</button>
@@ -418,6 +482,11 @@
 </header>
 
 <main>
+  <section id="painel-superadmin" class="card" style="display:none;margin:16px auto;max-width:1200px">
+    <div class="card-header"><h2>Administração geral — Louvor Salvation</h2><button class="btn btn-outline" onclick="carregarPainelSuperAdmin()">Atualizar</button></div>
+    <h3>Solicitações de novas igrejas</h3><div id="superadmin-solicitacoes">Carregando...</div>
+    <h3>Igrejas cadastradas</h3><div id="superadmin-igrejas">Carregando...</div>
+  </section>
   <!-- ABA 1: ESCALAS -->
   <section id="tab-escalas" class="tab-content active">
     <div class="card">
@@ -505,8 +574,20 @@
     <div class="toolbar">
       <input id="busca-musica" type="search" placeholder="Buscar música por título, artista ou pasta" oninput="renderizarMusicas()">
       <button class="btn btn-outline" onclick="exportarRepertorio()">Exportar repertório</button>
-      <button class="btn btn-outline" onclick="document.getElementById('importar-repertorio').click()">Importar repertório</button>
+      <button class="btn btn-primary" onclick="document.getElementById('importar-planilha-repertorio').click()">Importar planilha Excel / CSV</button>
+      <button class="btn btn-outline" onclick="document.getElementById('importar-repertorio').click()">Importar backup JSON</button>
+      <input id="importar-planilha-repertorio" type="file" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" style="display:none" onchange="prepararImportacaoPlanilha(event)">
       <input id="importar-repertorio" type="file" accept="application/json" style="display:none" onchange="importarRepertorio(event)">
+    </div>
+    <div id="importacao-planilha-preview" class="import-preview">
+      <h3>Conferir importação</h3>
+      <p id="importacao-planilha-resumo" class="import-status"></p>
+      <div class="import-table-wrap"><table class="import-table"><thead><tr><th>Título</th><th>Artista</th><th>Tom</th><th>BPM</th><th>Status</th></tr></thead><tbody id="importacao-planilha-linhas"></tbody></table></div>
+      <p class="import-status">Os links do YouTube, áudio e letra/cifra serão associados à música. Registros já existentes (mesmo título e artista) serão ignorados; nenhum cadastro será substituído ou excluído.</p>
+      <div class="toolbar">
+        <button class="btn btn-primary" id="confirmar-importacao-planilha" onclick="confirmarImportacaoPlanilha()">Confirmar importação</button>
+        <button class="btn btn-outline" onclick="cancelarImportacaoPlanilha()">Cancelar</button>
+      </div>
     </div>
     <div id="lista-musicas"></div>
   </section>
@@ -526,9 +607,56 @@
 
     <div class="card" id="lista-membros"></div>
     <div class="card" id="admin-usuarios" style="display:none;">
+      <p class="badge badge-amarelo" style="display:inline-block;margin-bottom:10px;">Versão de desenvolvimento — não publicar antes da atualização das regras Firestore</p>
       <div class="card-header"><h3>Contas e permissões</h3><span class="badge badge-azul">Administrador</span></div>
       <p class="muted">Ative novos cadastros, defina o nível de acesso e vincule cada conta ao integrante correspondente.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;">
+        <button class="btn btn-primary" type="button" onclick="exportarBackupCompletoFirestore()">⬇ Exportar backup completo</button>
+      </div>
+      <p class="muted" style="margin-bottom:12px;">Antes da ativação do modo multi-igrejas, exporte e guarde este arquivo em local seguro. Ele inclui os dados do aplicativo, contas e confirmações acessíveis ao administrador.</p>
       <div id="lista-usuarios"></div>
+    </div>
+  </section>
+
+  <!-- NOVA ABA: VIRTUAL SOUND -->
+  <section id="tab-vs" class="tab-content">
+    <div class="card vs-intro">
+      <div class="card-header"><div><span class="badge badge-azul">VIRTUAL SOUND</span><h2 style="margin-top:7px">Estúdio VS</h2></div><span class="badge badge-verde">Player multipista</span></div>
+      <p>Crie músicas com pistas independentes, organize partes e execute o playback sincronizado com a equipe ao vivo.</p>
+      <p class="vs-notice">Os arquivos de áudio ficam armazenados neste dispositivo nesta primeira versão. Mantenha uma cópia dos arquivos originais. A sincronização em nuvem guarda os projetos e suas configurações, não os áudios.</p>
+    </div>
+    <div class="card" id="vs-editor-card">
+      <div class="card-header"><h3 id="vs-form-title">Criar projeto VS</h3><button class="btn btn-outline btn-sm" onclick="limparFormularioVS()">Limpar</button></div>
+      <div class="form-grid">
+        <input id="vs-titulo" placeholder="Nome da música / projeto" aria-label="Nome da música">
+        <input id="vs-artista" placeholder="Artista">
+        <input id="vs-tom" placeholder="Tom (ex.: G, Am)">
+        <input id="vs-bpm" type="number" min="30" max="300" placeholder="BPM">
+      </div>
+      <label for="vs-arquivo-pistas" style="display:block;font-weight:700;margin:8px 0">Adicionar arquivos de áudio (WAV, MP3, M4A, OGG)</label>
+      <input id="vs-arquivo-pistas" type="file" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac" multiple>
+      <p class="vs-hint">Selecione vários arquivos de uma vez. Depois, defina o tipo de pista, volume, panorama, mute e solo de cada canal.</p>
+      <div id="vs-pistas-editor" class="vs-track-list"><p class="muted">Nenhuma pista adicionada.</p></div>
+      <div class="vs-actions"><button class="btn btn-primary" onclick="salvarProjetoVS()">Salvar projeto VS</button><button class="btn btn-outline" onclick="limparFormularioVS()">Cancelar edição</button></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><h3>Biblioteca VS</h3><span id="vs-total" class="badge badge-azul">0 projetos</span></div>
+      <div id="vs-biblioteca"><p class="muted">Nenhum projeto VS cadastrado.</p></div>
+    </div>
+    <div class="card" id="vs-player-card">
+      <div class="card-header"><div><span class="badge badge-verde">EXECUÇÃO AO VIVO</span><h3 id="vs-player-title" style="margin-top:7px">Selecione um projeto</h3><p id="vs-player-subtitle" class="muted">As pistas serão iniciadas em sincronia.</p></div><span id="vs-player-state" class="badge badge-amarelo">Parado</span></div>
+      <div class="vs-transport">
+        <button class="btn btn-primary" id="vs-play" onclick="vsPlayPause()">▶ Play</button>
+        <button class="btn btn-outline" onclick="vsStop()">■ Stop</button>
+        <button class="btn btn-outline" onclick="vsFadeOut()">Fade out</button>
+        <span id="vs-clock">00:00 / 00:00</span>
+      </div>
+      <input id="vs-seek" type="range" min="0" max="1000" value="0" oninput="vsSeekPreview(this.value)" onchange="vsSeek(this.value)" aria-label="Posição da música">
+      <div class="vs-regions" id="vs-regions"></div>
+      <div class="vs-actions"><button class="btn btn-outline btn-sm" onclick="vsAddRegion()">＋ Marcar parte atual</button></div>
+      <div class="vs-mixer-head"><strong>Mixer de pistas</strong><div class="vs-track-controls"><button class="btn btn-outline btn-sm" onclick="vsStereoSplit()">⇆ Split estéreo Click L / Tracks R</button><label>Master <input id="vs-master" type="range" min="0" max="100" value="100" oninput="vsSetMaster(this.value)"></label></div></div>
+      <div id="vs-player-tracks" class="vs-track-list"><p class="muted">Abra um projeto da biblioteca para carregar as pistas.</p></div>
+      <div class="vs-output-note">Saída de áudio: o navegador entrega o mix estéreo ao dispositivo selecionado. Para separar clique e instrumentos em canais físicos independentes, é necessária uma interface e um player nativo com suporte multicanal. O modo panorama L/R permite um split estéreo básico.</div>
     </div>
   </section>
 
@@ -556,14 +684,40 @@
   <button class="nav-btn" onclick="trocarAba('repertorio', this)">
     <span class="icon">🎵</span><span>Repertório</span>
   </button>
+  <button class="nav-btn" onclick="trocarAba('vs', this)">
+    <span class="icon">🎚️</span><span>VS Studio</span>
+  </button>
   <button class="nav-btn" onclick="trocarAba('equipe', this)">
     <span class="icon">👥</span><span>Equipe</span>
   </button>
   <button class="nav-btn" onclick="trocarAba('avisos', this)">
     <span class="icon">📢</span><span>Avisos</span>
   </button>
+  <button class="nav-btn ia-launch" onclick="abrirSalvationIA()">
+    <span class="icon">✦</span><span>Salvation IA</span>
+  </button>
 </nav>
 
+<div id="salvation-ia-modal" class="ia-modal" role="dialog" aria-modal="true" aria-labelledby="salvation-ia-title" onclick="if(event.target===this)fecharSalvationIA()">
+  <section class="ia-window">
+    <header class="ia-head">
+      <div><h2 id="salvation-ia-title">✦ Salvation IA</h2><small>Assistente especializado em louvor</small></div>
+      <button class="btn btn-outline btn-sm" onclick="fecharSalvationIA()" aria-label="Fechar assistente">Fechar ✕</button>
+    </header>
+    <div id="salvation-ia-mensagens" class="ia-body">
+      <div class="ia-msg bot">Olá! Sou o Salvation IA. Posso ajudar a selecionar músicas do repertório da igreja e sugerir novas opções externas, relacionar louvores a temas bíblicos e organizar sequências para cultos.
+
+Como posso ajudar?</div>
+    </div>
+    <form class="ia-compose" onsubmit="enviarMensagemSalvationIA(event)">
+      <input id="salvation-ia-pergunta" type="text" placeholder="Ex.: Sugira louvores sobre gratidão..." autocomplete="off" />
+      <button class="btn btn-primary" type="submit">Enviar</button>
+    </form>
+    <div class="ia-hint">A IA dará prioridade às músicas cadastradas na igreja e poderá sugerir opções externas. As respostas usam o Gemini e a proteção Firebase App Check.</div>
+  </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
   const NOTAS = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
   const MAP_ENHARMONICO = { "Db":"C#", "D#":"Eb", "Gb":"F#", "G#":"Ab", "A#":"Bb" };
@@ -600,7 +754,7 @@
   // Compatibilidade com versões anteriores: acrescenta os novos campos sem apagar dados.
   estado.escalas = (estado.escalas || []).map(e => ({ ...e, musicas: e.musicas || [], roteiro: e.roteiro || "" }));
   estado.musicas = (estado.musicas || []).map(m => ({ ...m, categoria:m.categoria || "Geral", audio:m.audio || "", video:m.video || "", letra:m.letra || "" }));
-  estado.membros = estado.membros || []; estado.avisos = estado.avisos || [];
+  estado.membros = estado.membros || []; estado.avisos = estado.avisos || []; estado.vs = estado.vs || [];
   let musicaEmEdicaoId = null;
 
   function salvar() {
@@ -624,10 +778,10 @@
 
     container.innerHTML = `
       <details class="membros-dropdown">
-        <summary>Selecionar integrantes <span id="novo-selecao-contagem" class="badge badge-azul">${estado.membros.filter(m=>m.disponivel).length} selecionado(s)</span></summary>
+        <summary>Selecionar integrantes <span id="novo-selecao-contagem" class="badge badge-azul">0 selecionado(s)</span></summary>
         <div class="membros-dropdown-list">${estado.membros.map(m => `
           <div class="selecao-membro">
-            <input type="checkbox" id="novo-chk-${m.id}" ${m.disponivel ? "checked" : ""} onchange="atualizarResumoSelecao('novo')">
+            <input type="checkbox" id="novo-chk-${m.id}" onchange="atualizarResumoSelecao('novo')">
             <label for="novo-chk-${m.id}" style="cursor:pointer;">
               <strong>${m.nome}</strong>
               ${!m.disponivel ? '<span class="badge badge-vermelho" style="margin-left:6px;">Indisponível</span>' : ''}
@@ -646,18 +800,22 @@
   }
 
   function renderizarSeletorMusicas(containerId, escala=null) {
-    const el=document.getElementById(containerId); if(!el) return;
-    if(!estado.musicas.length){el.innerHTML='<p class="muted">Cadastre músicas na aba Repertório para selecioná-las.</p>';return;}
-    const selecionadas=(escala?.musicas||[]).map(x=>x.musicaId);
-    const totalSelecionadas=estado.musicas.filter(m=>selecionadas.includes(m.id)).length;
-    el.innerHTML=`
-      <details class="membros-dropdown">
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    if (!estado.musicas.length) {
+      el.innerHTML = '<p class="muted">Cadastre músicas na aba Repertório para selecioná-las.</p>';
+      return;
+    }
+    const selecionadas = (escala?.musicas || []).map(x => x.musicaId);
+    const totalSelecionadas = estado.musicas.filter(m => selecionadas.includes(m.id)).length;
+    el.innerHTML = `
+      <details class="musicas-dropdown">
         <summary>Selecionar músicas <span id="${containerId}-selecao-contagem" class="badge badge-azul">${totalSelecionadas} selecionada(s)</span></summary>
-        <div class="membros-dropdown-list">${estado.musicas.map(m=>`
-          <label class="selecao-membro" style="grid-template-columns:auto minmax(120px,1fr) auto;cursor:pointer;">
-            <input type="checkbox" id="${containerId}-chk-${m.id}" ${selecionadas.includes(m.id)?'checked':''} onchange="atualizarResumoMusicas('${containerId}')">
-            <span><strong>${m.titulo}</strong><br><small>${m.artista} • ${m.tomOriginal} • ${m.bpm} BPM</small></span>
-            <span class="muted">${m.categoria||'Geral'}</span>
+        <div class="musicas-dropdown-list">${estado.musicas.map(m => `
+          <label class="musica-opcao" for="${containerId}-chk-${m.id}">
+            <input type="checkbox" id="${containerId}-chk-${m.id}" ${selecionadas.includes(m.id) ? 'checked' : ''} onchange="atualizarResumoMusicas('${containerId}')">
+            <span><strong>${m.titulo}</strong><br><small>${m.artista || 'Ministério'} • Tom ${m.tomOriginal || '-'} • ${m.bpm || '-'} BPM</small></span>
+            <span class="muted">${m.categoria || 'Geral'}</span>
           </label>`).join('')}</div>
       </details>`;
   }
@@ -747,6 +905,7 @@
     if (!exigirEdicao()) return;
     if (!confirm("Deseja realmente excluir esta escala?")) return;
     estado.escalas = estado.escalas.filter(e => e.id !== escalaId);
+    exclusoesPendentes.escalas.add(String(escalaId));
     if (escalaEmEdicaoId === escalaId) escalaEmEdicaoId = null;
     salvar();
   }
@@ -764,7 +923,7 @@
     }
     try {
       await db.collection("confirmacoes").doc(`${escalaId}_${usuarioAtual.uid}`).set({
-        escalaId, membroId, uid: usuarioAtual.uid, status, atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
+        igrejaId: igrejaIdAtual, escalaId, membroId, uid: usuarioAtual.uid, status, atualizadoEm: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
     } catch (e) { alert("Não foi possível registrar sua resposta: " + mensagemErroFirebase(e)); }
   }
@@ -848,6 +1007,7 @@
     if (!confirm(`Deseja realmente excluir ${nome} da equipe?`)) return;
 
     estado.membros = estado.membros.filter(m => m.id !== id);
+    exclusoesPendentes.membros.add(String(id));
     estado.escalas = estado.escalas.map(esc => ({
       ...esc,
       integrantes: esc.integrantes.filter(item => item.membroId !== id)
@@ -929,9 +1089,140 @@ Deseja continuar?`);
     el.innerHTML=lista.map(m=>{const tom=transporNota(m.tomOriginal,m.transposicao||0),cifra=transporCifraTexto(m.cifra,m.transposicao||0);return `<div class="card"><div class="card-header"><div><h3>${m.titulo}</h3><p class="muted">${m.artista} • ${m.categoria||'Geral'} • 🥁 ${m.bpm} BPM</p></div><div class="tom-controls"><button class="btn btn-outline" onclick="alterarTom(${m.id},-1)">−½ Tom</button><span class="badge badge-azul">Tom: ${tom}</span><button class="btn btn-outline" onclick="alterarTom(${m.id},1)">+½ Tom</button></div></div><div class="cifra-box">${cifra}</div><div class="song-links">${m.audio?`<a href="${m.audio}" target="_blank" rel="noopener">▶ Áudio</a>`:''}${m.video?`<a href="${m.video}" target="_blank" rel="noopener">▷ Vídeo</a>`:''}${m.letra?`<a href="${m.letra}" target="_blank" rel="noopener">♫ Letra / cifra</a>`:''}</div><div class="toolbar"><button class="btn btn-outline btn-sm" onclick="editarMusica(${m.id})">Editar</button><button class="btn btn-danger btn-sm" onclick="excluirMusica(${m.id})">Excluir</button></div></div>`}).join('')||'<div class="card muted">Nenhuma música encontrada.</div>';
   }
   function editarMusica(id){if(!exigirEdicao())return;const m=estado.musicas.find(x=>x.id===id);if(!m)return;document.getElementById('musica-titulo').value=m.titulo;document.getElementById('musica-artista').value=m.artista;document.getElementById('musica-tom').value=m.tomOriginal;document.getElementById('musica-bpm').value=m.bpm==='-'?'':m.bpm;document.getElementById('musica-categoria').value=m.categoria||'';document.getElementById('musica-audio').value=m.audio||'';document.getElementById('musica-video').value=m.video||'';document.getElementById('musica-letra').value=m.letra||'';document.getElementById('musica-cifra').value=m.cifra;musicaEmEdicaoId=id;document.querySelector('#tab-repertorio .card-header h2').textContent='Editar Música';document.querySelector('#tab-repertorio .btn-primary').textContent='Salvar alterações';window.scrollTo({top:0,behavior:'smooth'});}
-  function excluirMusica(id){if(!exigirEdicao())return;const m=estado.musicas.find(x=>x.id===id);if(!confirm(`Excluir a música ${m?.titulo||''}? Ela também será retirada das escalas.`))return;estado.musicas=estado.musicas.filter(x=>x.id!==id);estado.escalas.forEach(e=>e.musicas=(e.musicas||[]).filter(x=>x.musicaId!==id));salvar();}
+  function excluirMusica(id){if(!exigirEdicao())return;const m=estado.musicas.find(x=>x.id===id);if(!confirm(`Excluir a música ${m?.titulo||''}? Ela também será retirada das escalas.`))return;estado.musicas=estado.musicas.filter(x=>x.id!==id);exclusoesPendentes.musicas.add(String(id));estado.escalas.forEach(e=>e.musicas=(e.musicas||[]).filter(x=>x.musicaId!==id));salvar();}
   function exportarRepertorio(){const blob=new Blob([JSON.stringify(estado.musicas,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='repertorio-louvor-salvation.json';a.click();URL.revokeObjectURL(a.href);}
+  let planilhaImportacaoPendente = [];
+  function normalizarCabecalhoPlanilha(v) {
+    return String(v||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+  }
+  function prepararImportacaoPlanilha(ev) {
+    if (!exigirEdicao()) { ev.target.value=""; return; }
+    const arquivo=ev.target.files && ev.target.files[0];
+    if(!arquivo) return;
+    if(typeof XLSX === "undefined") { alert("Não foi possível carregar o leitor de Excel. Verifique sua conexão e tente novamente."); ev.target.value=""; return; }
+    const leitor=new FileReader();
+    leitor.onload=function(e) {
+      try {
+        const dados=new Uint8Array(e.target.result);
+        const livro=XLSX.read(dados,{type:"array"});
+        const aba=livro.Sheets[livro.SheetNames[0]];
+        const matriz=XLSX.utils.sheet_to_json(aba,{header:1,defval:"",raw:false});
+        const indiceCabecalho=matriz.findIndex(l=>l.some(c=>normalizarCabecalhoPlanilha(c)==="titulo"));
+        if(indiceCabecalho<0) throw new Error("Não encontrei a coluna 'Título' na primeira aba.");
+        const cabecalhos=matriz[indiceCabecalho].map(x=>String(x||"").trim());
+        const linhas=matriz.slice(indiceCabecalho+1).filter(l=>l.some(c=>String(c||"").trim())).map(l=>Object.fromEntries(cabecalhos.map((h,i)=>[h,l[i]??""])));
+        if(!linhas.length) throw new Error("A planilha não contém músicas abaixo do cabeçalho.");
+        const mapa={};
+        Object.keys(linhas[0]).forEach(k=>mapa[normalizarCabecalhoPlanilha(k)]=k);
+        const escolher=(obj,nomes)=>{for(const n of nomes){const k=mapa[normalizarCabecalhoPlanilha(n)];if(k!==undefined && obj[k]!=="")return String(obj[k]).trim();}return "";};
+        const existentes=new Set((estado.musicas||[]).map(m=>(String(m.titulo||"").trim()+"|"+String(m.artista||"").trim()).toLocaleLowerCase("pt-BR")));
+        const vistos=new Set();
+        planilhaImportacaoPendente=[];
+        linhas.forEach((r,i)=>{
+          const titulo=escolher(r,["Título","Titulo","Nome"]);
+          if(!titulo) return;
+          const artista=escolher(r,["Artista","Intérprete","Interprete"])||"Ministério";
+          const tom=escolher(r,["Tom","Tonalidade"]);
+          const bpmTexto=escolher(r,["BPM","Andamento"]);
+          const bpmNum=Number(String(bpmTexto).replace(",","."));
+          const bpm=bpmTexto && Number.isFinite(bpmNum) && bpmNum>0 ? bpmNum : "-";
+          const video=escolher(r,["Link do YouTube","YouTube","Link YouTube","Vídeo","Video"]);
+          const audio=escolher(r,["Link do áudio","Link do audio","Áudio","Audio","Link áudio"]);
+          const letra=escolher(r,["Link da letra/cifra","Link da letra","Link da cifra","Letra/cifra","Cifra","Letra"]);
+          const chave=(titulo.trim()+"|"+artista.trim()).toLocaleLowerCase("pt-BR");
+          const duplicada=existentes.has(chave)||vistos.has(chave);
+          vistos.add(chave);
+          planilhaImportacaoPendente.push({titulo,artista,tomOriginal:tom||"C",bpm,cifra:"Sem cifra cadastrada.",categoria:"Importada",audio,video,letra,transposicao:0,_duplicada:duplicada,_linha:i+2});
+        });
+        if(!planilhaImportacaoPendente.length) throw new Error("Nenhuma música com título foi encontrada. Confira os cabeçalhos da planilha.");
+        const novas=planilhaImportacaoPendente.filter(m=>!m._duplicada).length;
+        const duplicadas=planilhaImportacaoPendente.length-novas;
+        document.getElementById("importacao-planilha-resumo").textContent=`${planilhaImportacaoPendente.length} música(s) identificada(s): ${novas} nova(s) e ${duplicadas} duplicada(s), que serão ignorada(s).`;
+        document.getElementById("importacao-planilha-linhas").innerHTML=planilhaImportacaoPendente.map(m=>`<tr><td>${escaparHTMLImportacao(m.titulo)}</td><td>${escaparHTMLImportacao(m.artista)}</td><td>${escaparHTMLImportacao(m.tomOriginal)}</td><td>${m.bpm==="-"?"—":m.bpm}</td><td>${m._duplicada?"Duplicada — ignorar":"Nova"}</td></tr>`).join("");
+        document.getElementById("confirmar-importacao-planilha").disabled=novas===0;
+        document.getElementById("importacao-planilha-preview").classList.add("visivel");
+      } catch(err) { alert("Não foi possível ler a planilha: "+err.message); planilhaImportacaoPendente=[]; }
+    };
+    leitor.onerror=()=>alert("Falha ao abrir o arquivo selecionado.");
+    leitor.readAsArrayBuffer(arquivo);
+  }
+  function escaparHTMLImportacao(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+  function cancelarImportacaoPlanilha(){planilhaImportacaoPendente=[];document.getElementById("importacao-planilha-preview").classList.remove("visivel");document.getElementById("importar-planilha-repertorio").value="";}
+  function confirmarImportacaoPlanilha(){
+    if(!exigirEdicao()) return;
+    const novas=planilhaImportacaoPendente.filter(m=>!m._duplicada);
+    if(!novas.length) return alert("Não há músicas novas para importar.");
+    if(!confirm(`Confirmar a inclusão de ${novas.length} música(s) no repertório? As músicas existentes serão preservadas.`)) return;
+    const agora=Date.now();
+    novas.forEach((m,i)=>{const { _duplicada,_linha,...dados}=m;estado.musicas.push({id:agora+i,...dados});});
+    cancelarImportacaoPlanilha();
+    salvar();
+    alert(`${novas.length} música(s) importada(s) com sucesso. Os registros duplicados foram ignorados.`);
+  }
+
   function importarRepertorio(ev){if(!exigirEdicao())return;const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const arr=JSON.parse(r.result);if(!Array.isArray(arr))throw Error();const existentes=new Set(estado.musicas.map(m=>m.titulo.toLowerCase()));arr.forEach(m=>{if(m.titulo&&!existentes.has(m.titulo.toLowerCase()))estado.musicas.push({...m,id:Date.now()+Math.random(),categoria:m.categoria||'Importada'});});salvar();alert('Repertório importado.');}catch(e){alert('Arquivo inválido.');}};r.readAsText(f);}
+
+  // Integração direta e protegida pelo Firebase AI Logic + App Check.
+  // A chave reCAPTCHA Enterprise é uma chave pública de site; não é uma chave secreta da API Gemini.
+
+  function abrirSalvationIA() {
+    document.getElementById("salvation-ia-modal")?.classList.add("aberto");
+    setTimeout(() => document.getElementById("salvation-ia-pergunta")?.focus(), 50);
+  }
+  function fecharSalvationIA() {
+    document.getElementById("salvation-ia-modal")?.classList.remove("aberto");
+  }
+  function adicionarMensagemIA(texto, tipo="bot") {
+    const area = document.getElementById("salvation-ia-mensagens");
+    const msg = document.createElement("div");
+    msg.className = `ia-msg ${tipo}`;
+    msg.textContent = texto;
+    area.appendChild(msg);
+    area.scrollTop = area.scrollHeight;
+    return msg;
+  }
+  async function enviarMensagemSalvationIA(event) {
+    event.preventDefault();
+    const campo = document.getElementById("salvation-ia-pergunta");
+    const pergunta = campo.value.trim();
+    if (!pergunta) return;
+    if (!usuarioAtual) {
+      adicionarMensagemIA("Entre na sua conta para utilizar o Salvation IA.");
+      return;
+    }
+    adicionarMensagemIA(pergunta, "user");
+    campo.value = "";
+    if (typeof window.salvationIAEnviar !== "function") {
+      const detalhe = window.salvationIAInitError;
+      console.error("Salvation IA ainda não está disponível.", detalhe || "O módulo ainda não terminou de carregar.");
+      adicionarMensagemIA(detalhe
+        ? "Não foi possível inicializar o assistente. Atualize a página e tente novamente. Se persistir, envie ao suporte o erro registrado no console do navegador."
+        : "O assistente ainda está inicializando. Aguarde alguns segundos e tente novamente.");
+      return;
+    }
+    const carregando = adicionarMensagemIA("Consultando o Gemini e analisando o repertório da igreja...", "bot");
+    try {
+      const repertorio = (estado.musicas || []).slice(0, 120).map(m => ({
+        titulo: m.titulo || "",
+        artista: m.artista || "",
+        tom: m.tomOriginal || m.tom || "",
+        bpm: m.bpm || "",
+        categoria: m.categoria || ""
+      }));
+      const resposta = await window.salvationIAEnviar(pergunta, repertorio);
+      carregando.textContent = resposta || "Não foi possível obter uma resposta.";
+    } catch (erro) {
+      console.error("Salvation IA:", erro);
+      const codigo = String(erro?.code || "");
+      if (codigo.includes("app-check") || codigo.includes("appCheck")) {
+        carregando.textContent = "A proteção App Check ainda está sendo validada. Aguarde um instante e tente novamente.";
+      } else if (codigo.includes("quota") || codigo.includes("resource-exhausted")) {
+        carregando.textContent = "O limite gratuito de consultas do Gemini foi atingido temporariamente. Tente novamente mais tarde.";
+      } else {
+        carregando.textContent = "Não consegui acessar o Gemini agora. Verifique a conexão e tente novamente.";
+      }
+    }
+  }
 
   function renderizarTudo() {
     renderizarSeletorNovaEscala();
@@ -1108,12 +1399,19 @@ const firebaseConfig = {
   appId: "1:764924969088:web:53452b3466e1e78a672665",
   measurementId: "G-ZWYRFDMNGK"
 };
+window.SALVATION_FIREBASE_CONFIG = firebaseConfig;
 
 let db = null, auth = null, usuarioAtual = null, perfilAtual = null;
+const IGREJA_INICIAL_ID = "comunidade-igreja-de-deus-santarem";
+let igrejaIdAtual = null, igrejaAtual = null;
+let superAdminAtual = false;
+let colecoesCarregadas = new Set();
 let confirmacoesCache = {};
 let canceladores = [];
 let filaSalvamento = Promise.resolve();
 let usuariosCache = [];
+// Exclusões explícitas feitas pelo usuário nesta sessão; nunca inferir exclusões pela ausência na memória local.
+const exclusoesPendentes = { membros: new Set(), escalas: new Set(), musicas: new Set(), avisos: new Set(), vs: new Set() };
 
 function aplicarPermissoesUI() {
   if(!perfilAtual) return;
@@ -1143,7 +1441,8 @@ function mensagemErroFirebase(e) {
   return map[e?.code] || e?.message || "Erro inesperado.";
 }
 function mensagemAuth(txt) { const el=document.getElementById("auth-message"); if(el) el.textContent=txt; }
-function usuarioEhAdmin() { return perfilAtual?.role === "admin"; }
+function usuarioEhAdmin() { return !!perfilAtual?.active && perfilAtual?.role === "admin" && !!igrejaIdAtual; }
+function usuarioEhSuperAdmin() { return superAdminAtual; }
 function usuarioEhLider() { return perfilAtual?.role === "lider"; }
 function usuarioPodeEditar() { return !!perfilAtual?.active && (usuarioEhAdmin() || usuarioEhLider()); }
 function exigirEdicao() { if (!usuarioPodeEditar()) { alert("Seu perfil tem acesso somente para consulta e confirmação da própria escala."); return false; } return true; }
@@ -1172,46 +1471,139 @@ async function entrar() {
   catch(e) { mensagemAuth(mensagemErroFirebase(e)); }
 }
 async function cadastrarConta() {
-  if (!auth) return mensagemAuth("Configure primeiro o Firebase no arquivo HTML.");
+  if (!auth) return mensagemAuth("Configure primeiro o Firebase.");
   const email=document.getElementById("auth-email").value.trim();
   const senha=document.getElementById("auth-password").value;
-  if (!email || senha.length<6) return mensagemAuth("Informe e-mail válido e senha com pelo menos 6 caracteres.");
+  const igrejaId=document.getElementById("auth-igreja").value;
+  if (!email || senha.length<6 || !igrejaId) return mensagemAuth("Informe e-mail, senha (mínimo 6 caracteres) e igreja.");
   try {
+    const igreja=await db.collection("igrejas").doc(igrejaId).get();
+    if(!igreja.exists || igreja.data().status!=="aprovada") throw new Error("Selecione uma igreja aprovada.");
     const cred=await auth.createUserWithEmailAndPassword(email,senha);
-    await db.collection("usuarios").doc(cred.user.uid).set({email, role:"integrante", active:false, membroId:null, criadoEm:firebase.firestore.FieldValue.serverTimestamp()});
+    await db.collection("usuarios").doc(cred.user.uid).set({email,igrejaId,role:"integrante",active:false,membroId:null,criadoEm:firebase.firestore.FieldValue.serverTimestamp()});
     await auth.signOut();
-    mensagemAuth("Cadastro criado. Aguarde o administrador ativar sua conta e vinculá-la ao seu nome na equipe.");
+    mensagemAuth("Cadastro criado. Aguarde o administrador da igreja ativar sua conta e vinculá-la à equipe.");
   } catch(e) { mensagemAuth(mensagemErroFirebase(e)); }
 }
+function mostrarPedidoIgreja(){const el=document.getElementById('pedido-igreja');if(el)el.style.display=el.style.display==='none'?'block':'none';}
+async function solicitarIgreja(){
+ if(!auth)return mensagemAuth('Configure o Firebase.');
+ const nome=document.getElementById('pedido-igreja-nome').value.trim();
+ const email=document.getElementById('auth-email').value.trim(); const senha=document.getElementById('auth-password').value;
+ if(nome.length<3||!email||senha.length<6)return mensagemAuth('Informe nome da igreja, e-mail e senha com pelo menos 6 caracteres.');
+ try{const cred=await auth.createUserWithEmailAndPassword(email,senha);await db.collection('solicitacoesIgreja').doc(cred.user.uid).set({uid:cred.user.uid,email,nome,status:'pendente',criadoEm:firebase.firestore.FieldValue.serverTimestamp()});await auth.signOut();mensagemAuth('Solicitação enviada. Aguarde a análise do superadministrador.');}
+ catch(e){mensagemAuth(mensagemErroFirebase(e));}
+}
+function escaparHTML(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));}
+async function carregarIgrejasPublicas(){try{const snap=await db.collection('igrejas').where('status','==','aprovada').get();const sel=document.getElementById('auth-igreja');if(!sel)return;sel.innerHTML=snap.docs.map(d=>`<option value="${escaparHTML(d.id)}">${escaparHTML(d.data().nome||d.id)}</option>`).join('');}catch(e){console.warn('Não foi possível carregar igrejas',e);}}
+async function carregarPainelSuperAdmin(){
+ if(!usuarioEhSuperAdmin())return; const p=document.getElementById('painel-superadmin');if(p)p.style.display='block';
+ try{const [ss,ii]=await Promise.all([db.collection('solicitacoesIgreja').where('status','==','pendente').get(),db.collection('igrejas').get()]);
+ document.getElementById('superadmin-solicitacoes').innerHTML=ss.empty?'<p>Nenhuma solicitação pendente.</p>':ss.docs.map(d=>{const x=d.data(),id=escaparHTML(d.id);return `<div class="user-admin-row"><strong>${escaparHTML(x.nome)}</strong><span>${escaparHTML(x.email)}</span><button class="btn btn-primary btn-sm" onclick="aprovarSolicitacao('${id}')">Aprovar</button><button class="btn btn-outline btn-sm" onclick="rejeitarSolicitacao('${id}')">Rejeitar</button></div>`}).join('');
+ document.getElementById('superadmin-igrejas').innerHTML=ii.docs.map(d=>`<div class="user-admin-row"><strong>${escaparHTML(d.data().nome||d.id)}</strong><span>${escaparHTML(d.data().status||'')}</span><code>${escaparHTML(d.id)}</code></div>`).join('')||'Nenhuma igreja.';
+ }catch(e){document.getElementById('superadmin-solicitacoes').textContent='Erro: '+mensagemErroFirebase(e);}}
+async function aprovarSolicitacao(uid){if(!usuarioEhSuperAdmin())return;try{const ref=db.collection('solicitacoesIgreja').doc(uid);await db.runTransaction(async tx=>{const req=await tx.get(ref);if(!req.exists||req.data().status!=='pendente')throw new Error('Solicitação indisponível.');const x=req.data();const igrejaId='igreja-'+uid;const ir=db.collection('igrejas').doc(igrejaId);const ur=db.collection('usuarios').doc(uid);const igrejaExistente=await tx.get(ir);const usuarioExistente=await tx.get(ur);if(igrejaExistente.exists)throw new Error('Já existe uma igreja com este identificador. A solicitação não foi alterada.');if(usuarioExistente.exists)throw new Error('Já existe um perfil para este solicitante. A solicitação não foi alterada.');tx.set(ir,{nome:x.nome,status:'aprovada',adminUid:uid,criadoEm:firebase.firestore.FieldValue.serverTimestamp()});tx.set(ur,{email:x.email,igrejaId,role:'admin',active:true,membroId:null,criadoEm:firebase.firestore.FieldValue.serverTimestamp()});tx.update(ref,{status:'aprovada',igrejaId,aprovadaEm:firebase.firestore.FieldValue.serverTimestamp()});});alert('Igreja aprovada e solicitante definido como administrador local.');carregarPainelSuperAdmin();}catch(e){alert(mensagemErroFirebase(e));}}
+async function rejeitarSolicitacao(uid){if(!usuarioEhSuperAdmin())return;if(!confirm('Rejeitar esta solicitação?'))return;try{await db.collection('solicitacoesIgreja').doc(uid).update({status:'rejeitada',rejeitadaEm:firebase.firestore.FieldValue.serverTimestamp()});carregarPainelSuperAdmin();}catch(e){alert(mensagemErroFirebase(e));}}
+
 async function sair() { if(auth) await auth.signOut(); }
 
 function pararListeners() { canceladores.forEach(fn=>fn()); canceladores=[]; }
 function setStatusNuvem(txt) { const el=document.getElementById("cloud-status"); if(el) el.textContent=txt; }
 
 async function sincronizarColecao(nome, itens) {
-  const ref=db.collection(nome);
-  const snapshot=await ref.get();
-  const existentes=new Set(snapshot.docs.map(d=>d.id));
-  const atuais=new Set(itens.map(x=>String(x.id)));
-  let batch=db.batch(), ops=0;
-  for (const item of itens) { batch.set(ref.doc(String(item.id)), item); ops++; if(ops>=450){await batch.commit();batch=db.batch();ops=0;} }
-  for (const id of existentes) if(!atuais.has(id)){batch.delete(ref.doc(id));ops++;if(ops>=450){await batch.commit();batch=db.batch();ops=0;}}
-  if(ops) await batch.commit();
+  if (!igrejaIdAtual || !usuarioPodeEditar()) throw new Error("Igreja ou permissão não definida.");
+  const ref = db.collection(nome);
+  let batch = db.batch(), ops = 0;
+  // Gravação com merge: não substitui campos desconhecidos nem documentos de outra igreja.
+  for (const item of itens) {
+    if (item.id === undefined || item.id === null) throw new Error(`Documento sem identificador na coleção ${nome}.`);
+    const payload = { ...item, igrejaId: igrejaIdAtual };
+    batch.set(ref.doc(String(item.id)), payload, { merge: true });
+    ops++;
+    if (ops >= 400) { await batch.commit(); batch = db.batch(); ops = 0; }
+  }
+  // Exclusão apenas quando disparada por uma ação explícita da interface.
+  const pendentes = exclusoesPendentes[nome] || new Set();
+  const processados = [];
+  for (const id of [...pendentes]) {
+    const docRef = ref.doc(String(id));
+    const atual = await docRef.get();
+    if (atual.exists && atual.data().igrejaId === igrejaIdAtual) {
+      batch.delete(docRef); ops++;
+      if (ops >= 400) { await batch.commit(); batch = db.batch(); ops = 0; }
+    }
+    processados.push(id);
+  }
+  if (ops) await batch.commit();
+  processados.forEach(id => pendentes.delete(id));
 }
 async function sincronizarTudo() {
+  if (!igrejaIdAtual) throw new Error("Nenhuma igreja vinculada à sessão.");
   await sincronizarColecao("membros",estado.membros||[]);
   await sincronizarColecao("escalas",estado.escalas||[]);
   await sincronizarColecao("musicas",estado.musicas||[]);
   await sincronizarColecao("avisos",estado.avisos||[]);
+  // O módulo VS é tolerante enquanto as regras específicas da coleção ainda não forem publicadas.
+  if (colecoesCarregadas.has("vs")) {
+    try { await sincronizarColecao("vs",estado.vs||[]); }
+    catch(e) { console.warn("VS: metadados ainda não sincronizados no Firestore; projetos locais preservados.",e); }
+  }
 }
 function salvarNaNuvem() {
   localStorage.setItem("louvorSalvationData",JSON.stringify(estado));
   renderizarTudo();
-  if(!db || !usuarioPodeEditar()) return;
-  filaSalvamento=filaSalvamento.then(()=>sincronizarTudo()).then(()=>setStatusNuvem("☁ Sincronizado")).catch(e=>{setStatusNuvem("Falha na sincronização");console.error(e);alert("Erro ao salvar na nuvem: "+mensagemErroFirebase(e));});
+  if(!db || !usuarioPodeEditar() || !igrejaIdAtual) return;
+  if (["membros","escalas","musicas","avisos"].some(n=>!colecoesCarregadas.has(n))) { setStatusNuvem("☁ Aguarde o carregamento completo antes de editar"); return; }
+  filaSalvamento=filaSalvamento.then(()=>sincronizarTudo()).then(()=>setStatusNuvem("☁ Sincronizado — "+(igrejaAtual?.nome||igrejaIdAtual))).catch(e=>{setStatusNuvem("Falha na sincronização");console.error(e);alert("Erro ao salvar na nuvem: "+mensagemErroFirebase(e));});
 }
 // Substitui o salvamento local da versão anterior pelo salvamento compartilhado.
 salvar = salvarNaNuvem;
+
+async function exportarBackupCompletoFirestore() {
+  if ((!usuarioEhAdmin() && !usuarioEhSuperAdmin()) || !db) {
+    alert("Somente o administrador conectado pode exportar o backup.");
+    return;
+  }
+  const botao = document.querySelector('#admin-usuarios button[onclick="exportarBackupCompletoFirestore()"]');
+  if (botao) { botao.disabled = true; botao.textContent = "Preparando backup..."; }
+  try {
+    const nomes = ["igrejas", "membros", "escalas", "musicas", "avisos", "vs", "confirmacoes", "usuarios", "configuracao"];
+    const colecoes = {};
+    for (const nome of nomes) {
+      let consulta = db.collection(nome);
+      if (nome !== "igrejas") consulta = consulta.where("igrejaId", "==", igrejaIdAtual);
+      const snap = await consulta.get();
+      colecoes[nome] = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    }
+    const pacote = {
+      produto: "Louvor Salvation",
+      tipo: "backup-logico-igreja-atual",
+      versaoFormato: 1,
+      exportadoEm: new Date().toISOString(),
+      projetoFirebase: firebaseConfig.projectId,
+      usuarioExportador: usuarioAtual?.email || null,
+      observacao: "Cópia lógica limitada à igreja da sessão atual e às permissões do usuário. Não é backup global nem substitui exportação gerenciada do Firestore.",
+      colecoes,
+      estadoLocal: JSON.parse(localStorage.getItem("louvorSalvationData") || "null")
+    };
+    const blob = new Blob([JSON.stringify(pacote, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    const data = new Date().toISOString().slice(0, 10);
+    link.href = url;
+    link.download = `LouvorSalvation_Backup_Igreja_${igrejaIdAtual}_${data}.json`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+    alert("Backup lógico exportado. Guarde o arquivo em pelo menos dois locais seguros e não o compartilhe publicamente.");
+  } catch (e) {
+    console.error("Falha ao exportar backup:", e);
+    alert("Não foi possível concluir o backup: " + mensagemErroFirebase(e) + "\n\nNenhum dado foi alterado.");
+  } finally {
+    if (botao) { botao.disabled = false; botao.textContent = "⬇ Exportar backup completo"; }
+  }
+}
 
 function renderizarUsuariosAdmin() {
   const box=document.getElementById("admin-usuarios");
@@ -1232,6 +1624,8 @@ async function salvarPermissaoUsuario(uid) {
   const active=document.getElementById(`ativo-${uid}`).checked;
   const membroId=membroVal?Number(membroVal):null;
   try {
+    const alvo = usuariosCache.find(u => u.uid === uid);
+    if (!alvo || alvo.igrejaId !== igrejaIdAtual) throw new Error("Usuário não pertence à igreja atual.");
     await db.collection("usuarios").doc(uid).update({role,active,membroId});
     alert("Permissões atualizadas.");
   } catch(e) { alert(mensagemErroFirebase(e)); }
@@ -1239,60 +1633,70 @@ async function salvarPermissaoUsuario(uid) {
 
 function iniciarListeners() {
   pararListeners();
-  const colecoes=["membros","escalas","musicas","avisos"];
+  colecoesCarregadas=new Set();
+  const colecoes=["membros","escalas","musicas","avisos","vs"];
   colecoes.forEach(nome=>{
-    const unsub=db.collection(nome).onSnapshot(snap=>{
-      estado[nome]=snap.docs.map(d=>d.data());
+    const unsub=db.collection(nome).where("igrejaId","==",igrejaIdAtual).onSnapshot(snap=>{
+      estado[nome]=snap.docs.map(d=>({...d.data(), id:d.data().id ?? d.id}));
+      colecoesCarregadas.add(nome);
       if(nome==="escalas") estado.escalas=estado.escalas.map(e=>({...e,musicas:e.musicas||[],integrantes:e.integrantes||[],roteiro:e.roteiro||""}));
       if(nome==="musicas") estado.musicas=estado.musicas.map(m=>({...m,categoria:m.categoria||"Geral",audio:m.audio||"",video:m.video||"",letra:m.letra||""}));
       localStorage.setItem("louvorSalvationData",JSON.stringify(estado));
       renderizarTudo(); renderizarUsuariosAdmin();
-      setStatusNuvem("☁ Dados compartilhados em tempo real");
+      setStatusNuvem("☁ Dados da igreja sincronizados");
     },e=>{setStatusNuvem("Erro de leitura");console.error(e);});
     canceladores.push(unsub);
   });
-  let q=db.collection("confirmacoes");
+  let q=db.collection("confirmacoes").where("igrejaId","==",igrejaIdAtual);
   if(!usuarioPodeEditar()) q=q.where("uid","==",usuarioAtual.uid);
   canceladores.push(q.onSnapshot(snap=>{
     confirmacoesCache={}; snap.docs.forEach(d=>confirmacoesCache[d.id]=d.data()); renderizarTudo();
   },e=>console.error(e)));
   if(usuarioEhAdmin()) {
-    canceladores.push(db.collection("usuarios").onSnapshot(snap=>{
+    canceladores.push(db.collection("usuarios").where("igrejaId","==",igrejaIdAtual).onSnapshot(snap=>{
       usuariosCache=snap.docs.map(d=>({uid:d.id,...d.data()})); renderizarUsuariosAdmin();
     },e=>console.error(e)));
   } else { usuariosCache=[]; renderizarUsuariosAdmin(); }
 }
 
 async function prepararConta(user) {
-  usuarioAtual=user;
+  usuarioAtual=user; perfilAtual=null; igrejaIdAtual=null; igrejaAtual=null; superAdminAtual=false;
+  const token = await user.getIdTokenResult(true);
+  superAdminAtual = token.claims.superAdmin === true;
   const doc=await db.collection("usuarios").doc(user.uid).get();
-  if(!doc.exists) {
+  if(!doc.exists && !superAdminAtual) {
     document.body.classList.remove("authenticated");
-    mensagemAuth("Conta sem perfil de equipe. Peça ao administrador para verificar seu cadastro.");
+    mensagemAuth("Conta sem perfil cadastrado. Se você solicitou acesso, aguarde a análise do administrador.");
     return;
   }
-  perfilAtual=doc.data();
-  if(!perfilAtual.active) {
+  perfilAtual=doc.exists?doc.data():null;
+  if(perfilAtual && !perfilAtual.active && !superAdminAtual) {
     document.body.classList.remove("authenticated");
     mensagemAuth("Sua conta foi criada, mas ainda aguarda ativação do administrador.");
     return;
   }
-  // Migração única: o primeiro administrador importa os dados locais para a nuvem.
-  const configRef=db.collection("configuracao").doc("aplicativo");
-  const configSnap=await configRef.get();
-  if(!configSnap.exists && usuarioEhAdmin()) {
-    const local=JSON.parse(localStorage.getItem("louvorSalvationData")||"null");
-    if(local) { estado={...estado,...local}; await sincronizarTudo(); }
-    await configRef.set({inicializado:true,criadoEm:firebase.firestore.FieldValue.serverTimestamp()});
-  }
-  if(!configSnap.exists && !usuarioEhAdmin()) {
+  if (perfilAtual && !perfilAtual.igrejaId && !superAdminAtual) {
     document.body.classList.remove("authenticated");
-    mensagemAuth("O aplicativo ainda está sendo configurado pelo administrador. Tente novamente mais tarde.");
+    mensagemAuth("Sua conta ainda não está vinculada a uma igreja. Procure o administrador.");
     return;
   }
+  igrejaIdAtual = perfilAtual?.igrejaId || null;
+  if (igrejaIdAtual) {
+    const igrejaSnap=await db.collection("igrejas").doc(igrejaIdAtual).get();
+    if(!igrejaSnap.exists || igrejaSnap.data().status !== "aprovada") {
+      document.body.classList.remove("authenticated");
+      mensagemAuth("A igreja vinculada à sua conta não está aprovada ou está indisponível.");
+      return;
+    }
+    igrejaAtual=igrejaSnap.data();
+  }
+  // Não importar automaticamente dados locais: isso poderia sobrescrever dados existentes.
   document.body.classList.add("authenticated");
-  setStatusNuvem("☁ Conectado como "+(perfilAtual.role||"integrante"));
-  iniciarListeners();
+  setStatusNuvem(superAdminAtual ? "☁ Superadministrador geral" : "☁ Igreja: "+(igrejaAtual?.nome || igrejaIdAtual));
+  if (igrejaIdAtual) iniciarListeners();
+  else { pararListeners(); usuariosCache=[]; renderizarUsuariosAdmin(); }
+  const painel=document.getElementById('painel-superadmin'); if(painel) painel.style.display=superAdminAtual?'block':'none';
+  if(superAdminAtual) carregarPainelSuperAdmin();
   renderizarTudo();
 }
 
@@ -1300,14 +1704,118 @@ if(firebaseConfigurado()) {
   try {
     firebase.initializeApp(firebaseConfig);
     auth=firebase.auth(); db=firebase.firestore();
+    carregarIgrejasPublicas();
     auth.onAuthStateChanged(user=>{
-      if(!user){usuarioAtual=null;perfilAtual=null;pararListeners();document.body.classList.remove("authenticated");mensagemAuth("Entre com seu e-mail e senha para continuar.");return;}
+      if(!user){usuarioAtual=null;perfilAtual=null;igrejaIdAtual=null;igrejaAtual=null;superAdminAtual=false;const painel=document.getElementById('painel-superadmin');if(painel)painel.style.display='none';usuariosCache=[];confirmacoesCache={};colecoesCarregadas=new Set();Object.values(exclusoesPendentes).forEach(set=>set.clear());pararListeners();document.body.classList.remove("authenticated");mensagemAuth("Entre com seu e-mail e senha para continuar.");return;}
       prepararConta(user).catch(e=>{console.error(e);document.body.classList.remove("authenticated");mensagemAuth("Não foi possível carregar seu perfil: "+mensagemErroFirebase(e));});
     });
   } catch(e) { mensagemAuth("Erro ao iniciar Firebase: "+e.message); }
 } else {
   mensagemAuth("Integração preparada. Falta inserir a configuração do seu projeto Firebase neste arquivo.");
 }
+</script>
+
+
+<!-- Módulo Virtual Sound: áudio local + projetos sincronizados por igreja no Firestore. -->
+<script>
+(function(){
+  if (typeof estado === 'undefined') return;
+  estado.vs = estado.vs || [];
+  let vsEditId=null, vsCurrent=null, vsAudioCtx=null, vsSources=[], vsGains=[], vsBuffers=[], vsDuration=0, vsOffset=0, vsStartedAt=0, vsPlaying=false, vsRaf=0, vsMaster=1;
+  let vsDraftTracks=[];
+  const DB_NAME='LouvorSalvationVS', DB_VERSION=1, STORE='audio';
+  function vsDb(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains(STORE))req.result.createObjectStore(STORE);};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+  async function vsPut(id,blob){const d=await vsDb();return new Promise((res,rej)=>{const tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).put(blob,id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}
+  async function vsGet(id){const d=await vsDb();return new Promise((res,rej)=>{const q=d.transaction(STORE).objectStore(STORE).get(id);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error);});}
+  async function vsDel(id){if(!id)return;const d=await vsDb();return new Promise(res=>{const tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).delete(id);tx.oncomplete=()=>res();tx.onerror=()=>res();});}
+  const $=id=>document.getElementById(id);
+  const safe=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function canEdit(){return typeof usuarioPodeEditar==='function'&&usuarioPodeEditar();}
+  function ensureAudio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('Este navegador não oferece suporte ao Web Audio. Use uma versão atual do Chrome, Edge ou Safari.');if(!vsAudioCtx)vsAudioCtx=new AC();return vsAudioCtx;}
+  function trackMarkup(t,i,player=false){const vol=Math.round((t.volume??1)*100),pan=Math.round((t.pan??0)*100);return `<div class="vs-track" data-track="${i}"><div class="vs-track-name"><strong>${safe(t.name||'Pista '+(i+1))}</strong><small>${safe(t.fileName||t.kind||'Áudio')}</small></div>${player?`<label>Volume <input type="range" min="0" max="100" value="${vol}" oninput="vsTrackVolume(${i},this.value)"></label><label>Pan L/R <input type="range" min="-100" max="100" value="${pan}" oninput="vsTrackPan(${i},this.value)"></label><div class="vs-track-controls"><button class="btn btn-sm ${t.mute?'btn-danger':'btn-outline'}" onclick="vsTrackToggle(${i},'mute')">${t.mute?'MUTED':'MUTE'}</button><button class="btn btn-sm ${t.solo?'btn-success':'btn-outline'}" onclick="vsTrackToggle(${i},'solo')">SOLO</button><span class="muted">${safe(t.kind||'Track')}</span></div>`:`<select aria-label="Tipo da pista" onchange="vsDraftChange(${i},'kind',this.value)"><option ${t.kind==='Instrumento'?'selected':''}>Instrumento</option><option ${t.kind==='Click'?'selected':''}>Click</option><option ${t.kind==='Guia'?'selected':''}>Guia</option><option ${t.kind==='Backing vocal'?'selected':''}>Backing vocal</option><option ${t.kind==='Pad'?'selected':''}>Pad</option><option ${t.kind==='Efeito'?'selected':''}>Efeito</option><option ${t.kind==='Outro'?'selected':''}>Outro</option></select><label>Volume <input type="range" min="0" max="100" value="${vol}" oninput="vsDraftChange(${i},'volume',this.value)"></label><label>Pan L/R <input type="range" min="-100" max="100" value="${pan}" oninput="vsDraftChange(${i},'pan',this.value)"></label><div class="vs-track-controls"><button class="btn btn-outline btn-sm" onclick="vsRenameDraft(${i})">Renomear</button><button class="btn btn-danger btn-sm" onclick="vsRemoveDraft(${i})">Remover</button></div>`}</div>`;}
+  function renderDraft(){const el=$('vs-pistas-editor');if(!el)return;el.innerHTML=vsDraftTracks.length?vsDraftTracks.map((t,i)=>trackMarkup(t,i,false)).join(''):'<p class="muted">Nenhuma pista adicionada.</p>';}
+  window.vsDraftChange=(i,k,v)=>{if(!vsDraftTracks[i])return;vsDraftTracks[i][k]=k==='kind'?v:Number(v)/100;};
+  window.vsRenameDraft=i=>{const v=prompt('Nome da pista:',vsDraftTracks[i]?.name||'');if(v?.trim()){vsDraftTracks[i].name=v.trim();renderDraft();}};
+  window.vsRemoveDraft=async i=>{const t=vsDraftTracks.splice(i,1)[0];if(t?.audioId)await vsDel(t.audioId);renderDraft();};
+  window.limparFormularioVS=()=>{vsEditId=null;vsDraftTracks=[];['vs-titulo','vs-artista','vs-tom','vs-bpm','vs-arquivo-pistas'].forEach(id=>{if($(id))$(id).value='';});$('vs-form-title').textContent='Criar projeto VS';renderDraft();};
+  $('vs-arquivo-pistas')?.addEventListener('change',async e=>{const files=[...e.target.files||[]];for(const file of files){if(!file.type.startsWith('audio/')&&!/\.(wav|mp3|m4a|ogg|flac)$/i.test(file.name))continue;const id='aud-'+Date.now()+'-'+Math.random().toString(36).slice(2);try{await vsPut(id,file);vsDraftTracks.push({id:'trk-'+id,audioId:id,fileName:file.name,name:file.name.replace(/\.[^.]+$/,''),kind:/click|metron/i.test(file.name)?'Click':/guia|guide/i.test(file.name)?'Guia':'Instrumento',volume:1,pan:0,mute:false,solo:false});}catch(err){alert('Não foi possível armazenar '+file.name+': '+err.message);}}e.target.value='';renderDraft();});
+  window.salvarProjetoVS=async()=>{if(!canEdit()){alert('Seu perfil não tem permissão para editar o VS.');return;}const titulo=$('vs-titulo').value.trim();if(!titulo){alert('Informe o nome da música ou projeto.');return;}if(!vsDraftTracks.length){alert('Adicione pelo menos uma pista de áudio.');return;}const old=estado.vs.find(x=>String(x.id)===String(vsEditId));const item={...(old||{}),id:vsEditId||('vs-'+Date.now()),titulo,artista:$('vs-artista').value.trim(),tom:$('vs-tom').value.trim(),bpm:Number($('vs-bpm').value)||null,tracks:vsDraftTracks.map(t=>({...t})),regions:old?.regions||[],atualizadoEm:new Date().toISOString()};if(old){estado.vs=estado.vs.map(x=>String(x.id)===String(vsEditId)?item:x);}else estado.vs.unshift(item);try{salvar();renderVS();limparFormularioVS();alert('Projeto VS salvo. Os metadados serão sincronizados com a igreja; os arquivos de áudio permanecem neste dispositivo.');}catch(e){console.error(e);alert('Projeto salvo localmente, mas houve um problema ao sincronizar.');}};
+  window.vsEdit=async id=>{if(!canEdit())return;const x=estado.vs.find(v=>String(v.id)===String(id));if(!x)return;stopInternal();vsEditId=x.id;$('vs-titulo').value=x.titulo||'';$('vs-artista').value=x.artista||'';$('vs-tom').value=x.tom||'';$('vs-bpm').value=x.bpm||'';vsDraftTracks=(x.tracks||[]).map(t=>({...t}));$('vs-form-title').textContent='Editar projeto VS';renderDraft();$('vs-editor-card').scrollIntoView({behavior:'smooth'});};
+  window.vsDuplicate=id=>{if(!canEdit())return;const x=estado.vs.find(v=>String(v.id)===String(id));if(!x)return;estado.vs.unshift({...JSON.parse(JSON.stringify(x)),id:'vs-'+Date.now(),titulo:x.titulo+' (cópia)'});salvar();renderVS();};
+  window.vsDelete=async id=>{if(!canEdit())return;const x=estado.vs.find(v=>String(v.id)===String(id));if(!x||!confirm('Excluir o projeto VS '+x.titulo+'?'))return;if(vsCurrent&&String(vsCurrent.id)===String(id))stopInternal();for(const t of x.tracks||[])await vsDel(t.audioId);estado.vs=estado.vs.filter(v=>String(v.id)!==String(id));if(typeof exclusoesPendentes!=='undefined')exclusoesPendentes.vs.add(String(id));salvar();renderVS();};
+  window.vsOpen=id=>{const x=estado.vs.find(v=>String(v.id)===String(id));if(!x)return;stopInternal();vsCurrent=x;vsBuffers=[];vsOffset=0;vsPlaying=false;renderPlayer();$('vs-player-card').scrollIntoView({behavior:'smooth'});};
+  function renderVS(){const list=$('vs-biblioteca');if(!list)return;$('vs-total').textContent=estado.vs.length+' projeto(s)';list.innerHTML=estado.vs.length?estado.vs.map(x=>`<div class="vs-project"><div><strong>${safe(x.titulo)}</strong><p>${safe(x.artista||'Artista não informado')} · ${safe(x.tom||'Tom —')} · ${x.bpm||'BPM —'} · ${(x.tracks||[]).length} pista(s)</p></div><div class="vs-project-actions"><button class="btn btn-success btn-sm" onclick="vsOpen('${safe(x.id)}')">▶ Abrir</button>${canEdit()?`<button class="btn btn-outline btn-sm" onclick="vsEdit('${safe(x.id)}')">Editar</button><button class="btn btn-outline btn-sm" onclick="vsDuplicate('${safe(x.id)}')">Duplicar</button><button class="btn btn-danger btn-sm" onclick="vsDelete('${safe(x.id)}')">Excluir</button>`:''}</div></div>`).join(''):'<p class="muted">Nenhum projeto VS cadastrado.</p>';}
+  function renderPlayer(){if(!vsCurrent)return;$('vs-player-title').textContent=vsCurrent.titulo;$('vs-player-subtitle').textContent=[vsCurrent.artista,vsCurrent.tom,vsCurrent.bpm?vsCurrent.bpm+' BPM':null].filter(Boolean).join(' · ');$('vs-player-tracks').innerHTML=(vsCurrent.tracks||[]).map((t,i)=>trackMarkup(t,i,true)).join('');$('vs-player-state').textContent='Carregando';$('vs-player-state').className='badge badge-amarelo';renderPlayerRegions();$('vs-play').textContent='▶ Play';$('vs-master').value=100;loadBuffers().catch(e=>{console.error(e);$('vs-player-state').textContent='Erro';alert('Não foi possível carregar as pistas: '+e.message);});}
+  async function loadBuffers(){const ctx=ensureAudio();vsBuffers=[];vsDuration=0;for(const t of vsCurrent.tracks||[]){const blob=await vsGet(t.audioId);if(!blob)throw new Error('Arquivo ausente neste dispositivo: '+(t.fileName||t.name)+'. Reimporte a pista no editor.');const ab=await blob.arrayBuffer();const b=await ctx.decodeAudioData(ab);vsBuffers.push(b);vsDuration=Math.max(vsDuration,b.duration);}updateClock();$('vs-player-state').textContent='Pronto';}
+  function updateClock(){const pos=vsPlaying?vsOffset+(ensureAudio().currentTime-vsStartedAt):vsOffset;const fmt=n=>{n=Math.max(0,Math.floor(n||0));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');};if($('vs-clock'))$('vs-clock').textContent=fmt(Math.min(pos,vsDuration))+' / '+fmt(vsDuration);if($('vs-seek'))$('vs-seek').value=vsDuration?Math.round(Math.min(pos,vsDuration)/vsDuration*1000):0;}
+  function applyMix(){const anySolo=(vsCurrent?.tracks||[]).some(t=>t.solo);vsGains.forEach((g,i)=>{const t=vsCurrent.tracks[i];g.gain.setTargetAtTime((t.mute||(anySolo&&!t.solo)?0:(t.volume??1))*vsMaster,vsAudioCtx.currentTime,.015);if(g.pan)g.pan.pan.setTargetAtTime(t.pan??0,vsAudioCtx.currentTime,.015);});}
+  function stopSources(){vsSources.forEach(s=>{try{s.stop();}catch(e){}});vsSources=[];vsGains=[];}
+  function startAt(offset){const ctx=ensureAudio();if(ctx.state==='suspended')ctx.resume();stopSources();const when=ctx.currentTime+.08;vsCurrent.tracks.forEach((t,i)=>{const b=vsBuffers[i];if(!b||offset>=b.duration)return;const src=ctx.createBufferSource();src.buffer=b;const gain=ctx.createGain();const pan=ctx.createStereoPanner?ctx.createStereoPanner():null;src.connect(gain);if(pan){gain.connect(pan);pan.connect(ctx.destination);}else gain.connect(ctx.destination);vsSources.push(src);vsGains.push({gain,pan});src.start(when,Math.max(0,offset));});vsStartedAt=when;vsOffset=offset;vsPlaying=true;$('vs-player-state').textContent='Reproduzindo';$('vs-player-state').className='badge badge-verde';$('vs-play').textContent='Ⅱ Pause';applyMix();cancelAnimationFrame(vsRaf);const tick=()=>{if(!vsPlaying)return;const pos=vsOffset+(ctx.currentTime-vsStartedAt);if(pos>=vsDuration){vsOffset=0;stopInternal();return;}updateClock();vsRaf=requestAnimationFrame(tick);};vsRaf=requestAnimationFrame(tick);}
+  function stopInternal(){if(vsPlaying&&vsAudioCtx)vsOffset=Math.min(vsDuration,vsOffset+(vsAudioCtx.currentTime-vsStartedAt));vsPlaying=false;cancelAnimationFrame(vsRaf);stopSources();if($('vs-player-state')){$('vs-player-state').textContent='Parado';$('vs-player-state').className='badge badge-amarelo';}if($('vs-play'))$('vs-play').textContent='▶ Play';updateClock();}
+  window.vsPlayPause=()=>{if(!vsCurrent||!vsBuffers.length){alert('Abra um projeto e aguarde o carregamento das pistas.');return;}if(vsPlaying){stopInternal();$('vs-player-state').textContent='Pausado';}else{if(vsOffset>=vsDuration)vsOffset=0;startAt(vsOffset);}};
+  window.vsStop=()=>{stopInternal();vsOffset=0;updateClock();};
+  window.vsSeekPreview=v=>{if(vsDuration){const sec=Number(v)/1000*vsDuration;const f=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(Math.floor(n%60)).padStart(2,'0');$('vs-clock').textContent=f(sec)+' / '+f(vsDuration);}};
+  window.vsSeek=v=>{if(!vsDuration)return;const pos=Number(v)/1000*vsDuration;const resume=vsPlaying;if(resume)stopInternal();vsOffset=pos;updateClock();if(resume)startAt(pos);};
+  window.vsJump=sec=>{if(!vsDuration)return;const resume=vsPlaying;if(resume)stopInternal();vsOffset=Math.max(0,Math.min(vsDuration,Number(sec)||0));updateClock();if(resume)startAt(vsOffset);};
+  window.vsTrackVolume=(i,v)=>{if(!vsCurrent)return;vsCurrent.tracks[i].volume=Number(v)/100;applyMix();};
+  window.vsTrackPan=(i,v)=>{if(!vsCurrent)return;vsCurrent.tracks[i].pan=Number(v)/100;applyMix();};
+  window.vsTrackToggle=(i,k)=>{if(!vsCurrent)return;vsCurrent.tracks[i][k]=!vsCurrent.tracks[i][k];renderPlayerTracksOnly();applyMix();};
+  function renderPlayerTracksOnly(){if($('vs-player-tracks'))$('vs-player-tracks').innerHTML=(vsCurrent.tracks||[]).map((t,i)=>trackMarkup(t,i,true)).join('');}
+  window.vsSetMaster=v=>{vsMaster=Number(v)/100;applyMix();};
+  window.vsStereoSplit=()=>{if(!vsCurrent)return;vsCurrent.tracks.forEach(t=>{t.pan=(String(t.kind||'').toLowerCase()==='click'?-1:1);});renderPlayerTracksOnly();applyMix();};
+  window.vsFadeOut=()=>{if(!vsPlaying||!vsAudioCtx){alert('Inicie a reprodução antes de aplicar o fade out.');return;}const now=vsAudioCtx.currentTime;vsGains.forEach(g=>{g.gain.gain.cancelScheduledValues(now);g.gain.gain.setValueAtTime(g.gain.gain.value,now);g.gain.gain.linearRampToValueAtTime(0,now+3);});window.setTimeout(()=>{if(vsPlaying)stopInternal();},3050);};
+  window.vsAddRegion=()=>{if(!vsCurrent||!canEdit())return;const sec=vsPlaying?vsOffset+(vsAudioCtx.currentTime-vsStartedAt):vsOffset;const name=prompt('Nome da parte (ex.: Intro, Verso, Refrão):','Nova parte');if(!name?.trim())return;vsCurrent.regions=vsCurrent.regions||[];vsCurrent.regions.push({name:name.trim(),time:Math.max(0,Math.round(sec))});vsCurrent.regions.sort((a,b)=>a.time-b.time);estado.vs=estado.vs.map(x=>String(x.id)===String(vsCurrent.id)?vsCurrent:x);salvar();renderPlayerRegions();};
+  window.vsEditRegion=i=>{if(!canEdit()||!vsCurrent)return;const r=vsCurrent.regions[i];if(!r)return;const name=prompt('Nome da parte:',r.name);if(name===null)return;const time=prompt('Início em segundos:',String(r.time));if(time===null)return;r.name=name.trim()||r.name;r.time=Math.max(0,Number(time)||0);vsCurrent.regions.sort((a,b)=>a.time-b.time);estado.vs=estado.vs.map(x=>String(x.id)===String(vsCurrent.id)?vsCurrent:x);salvar();renderPlayerRegions();};
+  window.vsDeleteRegion=i=>{if(!canEdit()||!vsCurrent||!confirm('Excluir este marcador?'))return;vsCurrent.regions.splice(i,1);estado.vs=estado.vs.map(x=>String(x.id)===String(vsCurrent.id)?vsCurrent:x);salvar();renderPlayerRegions();};
+  function renderPlayerRegions(){if(!vsCurrent)return;$('vs-regions').innerHTML=(vsCurrent.regions||[]).map((r,i)=>`<div class="vs-region-chip"><button class="btn btn-outline btn-sm" onclick="vsJump(${Number(r.time)||0})">${safe(r.name)} · ${Math.floor(r.time/60)}:${String(Math.floor(r.time%60)).padStart(2,'0')}</button>${canEdit()?`<button class="btn btn-outline btn-sm" onclick="vsEditRegion(${i})">✎</button><button class="btn btn-outline btn-sm" onclick="vsDeleteRegion(${i})">×</button>`:''}</div>`).join('');}
+  window.renderVS=renderVS;
+  const oldRender=window.renderizarTudo;
+  if(typeof oldRender==='function')window.renderizarTudo=function(){oldRender();renderVS();};
+  renderVS();renderDraft();
+})();
+</script>
+
+<!-- Firebase AI Logic (SDK modular) e App Check. O restante do app continua usando Firebase compat. -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+  import { initializeAppCheck, ReCaptchaEnterpriseProvider } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app-check.js";
+  import { getAI, GoogleAIBackend, getGenerativeModel } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-ai.js";
+
+  try {
+    const config = window.SALVATION_FIREBASE_CONFIG;
+    if (!config || config.projectId !== "louvor-salvation") {
+      throw new Error("Configuração Firebase não encontrada.");
+    }
+
+    // Instância separada para a camada de IA; mantém Auth/Firestore existentes intactos.
+    const aiApp = initializeApp(config, "salvation-ai");
+    initializeAppCheck(aiApp, {
+      provider: new ReCaptchaEnterpriseProvider("6LcCpEluAAAAAEqpSXsr32pk2XIBhC2B4qU27QHU"),
+      isTokenAutoRefreshEnabled: true
+    });
+
+    const ai = getAI(aiApp, { backend: new GoogleAIBackend() });
+    const model = getGenerativeModel(ai, {
+      model: "gemini-4-hydrogen",
+      systemInstruction: "Você é o Salvation IA, assistente musical e ministerial de uma equipe de louvor cristã. Responda sempre em português brasileiro, com clareza, respeito e sensibilidade. Ajude a organizar repertórios, sugerir sequências de louvor, relacionar músicas a temas bíblicos, orientar sobre tonalidades e planejamento musical. Priorize as músicas do repertório da igreja fornecido em cada pergunta. Não invente títulos, artistas, tons ou informações bíblicas; quando não tiver certeza, deixe isso claro. Ao sugerir músicas externas, identifique-as como sugestões para conferência pela equipe. Não substitua a orientação pastoral da igreja."
+    });
+
+    let chatSalvationIA = null;
+    window.salvationIAEnviar = async (pergunta, repertorio) => {
+      if (!chatSalvationIA) chatSalvationIA = model.startChat({ history: [] });
+      const contexto = `
+
+REPERTÓRIO ATUAL DA IGREJA (use como prioridade; se estiver vazio, diga que não recebeu músicas cadastradas):
+${JSON.stringify(repertorio || [])}`;
+      const result = await chatSalvationIA.sendMessage(pergunta + contexto);
+      return result.response.text();
+    };
+    window.salvationIAReady = true;
+    console.info("Salvation IA: Firebase AI Logic inicializado.");
+  } catch (erro) {
+    console.error("Falha ao inicializar Salvation IA:", erro);
+    window.salvationIAInitError = erro?.message || String(erro);
+  }
 </script>
 
 </body>
